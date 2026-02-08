@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes"/>
+  <title>Checkout | TechBuild</title>
+  <link rel="stylesheet" href="../css/checkout.css" />
+  <link rel="stylesheet" href="../css/mobile-header.css" />
+  <link rel="stylesheet" href="../css/mobile-responsive.css" />
+  <link rel="stylesheet" href="../css/advanced-search.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <a href="../html/home.html" class="logo">
+        <img src="/img/techbuild2.png" alt="TechBuild Logo">
+      </a>
+      <nav class="navbar" id="navbar">
+        <a href="../html/home.html" class="nav-link">
+          <i class="fas fa-home"></i>
+          <span>Home</span>
+        </a>
+        <a href="../html/products.html" class="nav-link">
+          <i class="fas fa-microchip"></i>
+          <span>Products</span>
+        </a>
+        <a href="../html/about.html" class="nav-link">
+          <i class="fas fa-info-circle"></i>
+          <span>About</span>
+        </a>
+        <a href="../html/contact.html" class="nav-link">
+          <i class="fas fa-envelope"></i>
+          <span>Contact</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="header-center">
+      <div class="search-container">
+        <input type="text" class="search-bar" placeholder="Search products, brands, categories..." />
+        <button class="search-btn" type="button">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <a href="../html/cart.html" class="cart-btn">
+        <i class="fas fa-shopping-cart"></i>
+        <span>Cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <a href="../html/login.html" class="auth-btn">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Checkout Section -->
+  <main class="checkout-container">
+    <!-- Progress Indicator -->
+    <div class="checkout-progress">
+      <div class="progress-step active">
+        <div class="step-number">1</div>
+        <span>Cart</span>
+      </div>
+      <div class="progress-line"></div>
+      <div class="progress-step active">
+        <div class="step-number">2</div>
+        <span>Checkout</span>
+      </div>
+      <div class="progress-line"></div>
+      <div class="progress-step">
+        <div class="step-number">3</div>
+        <span>Confirmation</span>
+      </div>
+    </div>
+
+    <div class="checkout-header">
+      <h1>Secure Checkout</h1>
+      <p>Complete your order with confidence</p>
+    </div>
+
+    <div class="checkout-wrapper">
+      <!-- Left: Form -->
+      <div class="checkout-form-container">
+        <form class="checkout-form" id="checkoutForm">
+          <!-- Contact Information Section -->
+          <div class="form-section">
+            <div class="section-header">
+              <h3><i class="fas fa-user"></i> Contact Information</h3>
+              <button type="button" class="auto-fill-btn" onclick="autoPopulateUserInfo()" title="Auto-fill with your profile information">
+                <i class="fas fa-magic"></i> Auto-fill my info
+              </button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="name">Full Name <span class="required">*</span></label>
+                <input type="text" id="name" name="name" required autocomplete="name">
+                <span class="error-message" id="name-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number <span class="required">*</span></label>
+                <input type="tel" id="phone" name="phone" required autocomplete="tel">
+                <span class="error-message" id="phone-error"></span>
+              </div>
+              <div class="form-group full-width">
+                <label for="email">Email Address <span class="required">*</span></label>
+                <input type="email" id="email" name="email" required autocomplete="email">
+                <span class="error-message" id="email-error"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Shipping Address Section -->
+          <div class="form-section">
+            <h3><i class="fas fa-map-marker-alt"></i> Shipping Address</h3>
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label for="address">Street Address <span class="required">*</span></label>
+                <textarea id="address" name="address" rows="3" required autocomplete="street-address" placeholder="Enter your full address..."></textarea>
+                <span class="error-message" id="address-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="city">City <span class="required">*</span></label>
+                <input type="text" id="city" name="city" required autocomplete="address-level2">
+                <span class="error-message" id="city-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="postalCode">Postal Code <span class="required">*</span></label>
+                <input type="text" id="postalCode" name="postalCode" required autocomplete="postal-code">
+                <span class="error-message" id="postalCode-error"></span>
+              </div>
+              <div class="form-group full-width">
+                <label for="country">Country <span class="required">*</span></label>
+                <select id="country" name="country" required autocomplete="country">
+                  <option value="">Select Country</option>
+                  <option value="India">India</option>
+                  <option value="United States">United States</option>
+                  <option value="United Kingdom">United Kingdom</option>
+                  <option value="Canada">Canada</option>
+                  <option value="Australia">Australia</option>
+                </select>
+                <span class="error-message" id="country-error"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Method Section -->
+          <div class="form-section">
+            <h3><i class="fas fa-credit-card"></i> Payment Method</h3>
+            <div class="payment-options">
+              <div class="payment-option">
+                <input type="radio" id="cod" name="payment" value="cod" checked>
+                <label for="cod" class="payment-label">
+                  <div class="payment-icon">
+                    <i class="fas fa-money-bill-wave"></i>
+                  </div>
+                  <div class="payment-info">
+                    <strong>Cash on Delivery</strong>
+                    <small>Pay when you receive your order</small>
+                  </div>
+                </label>
+              </div>
+              <div class="payment-option disabled">
+                <input type="radio" id="card" name="payment" value="card" disabled>
+                <label for="card" class="payment-label">
+                  <div class="payment-icon">
+                    <i class="fas fa-credit-card"></i>
+                  </div>
+                  <div class="payment-info">
+                    <strong>Credit/Debit Card</strong>
+                    <small>Coming Soon</small>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="place-order-btn">
+            <i class="fas fa-lock"></i>
+            <span>Place Secure Order</span>
+            <div class="btn-loader"></div>
+          </button>
+        </form>
+      </div>
+
+      <!-- Right: Order Summary -->
+      <aside class="order-summary">
+        <div class="summary-header">
+          <h3>Order Summary</h3>
+          <span class="item-count" id="itemCount">0 items</span>
+        </div>
+        
+        <div class="order-items" id="orderItems">
+          <!-- Order items will be populated by JavaScript -->
+        </div>
+        
+        <!-- Coupon Section -->
+        <div class="coupon-section">
+          <h4><i class="fas fa-tags"></i> Have a Coupon?</h4>
+          <div class="coupon-container" style="display: flex; gap: 10px; margin-top: 10px;">
+            <input 
+              type="text" 
+              id="couponCode" 
+              placeholder="Enter coupon code" 
+              style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 0.95rem; text-transform: uppercase;"
+            />
+            <button 
+              type="button" 
+              class="apply-coupon-btn" 
+              onclick="applyCoupon()"
+              style="padding: 10px 20px; background: var(--color-primary); color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; white-space: nowrap;"
+            >
+              Apply
+            </button>
+          </div>
+          <small style="display: block; margin-top: 8px; color: var(--text-muted); font-size: 0.85rem;">
+            <i class="fas fa-info-circle"></i> Enter your promo code to get discount
+          </small>
+        </div>
+        
+        <div class="order-breakdown">
+          <div class="breakdown-item">
+            <span>Subtotal:</span>
+            <span id="subtotal">₹0</span>
+          </div>
+          <div class="breakdown-item">
+            <span>Tax (18%):</span>
+            <span id="tax">₹0</span>
+          </div>
+          <div class="breakdown-item">
+            <span>Shipping:</span>
+            <span class="free">FREE</span>
+          </div>
+          <div class="breakdown-item total">
+            <span>Total:</span>
+            <span id="orderTotal">₹0</span>
+          </div>
+        </div>
+
+        <div class="security-badges">
+          <div class="badge">
+            <i class="fas fa-shield-alt"></i>
+            <span>Secure Payment</span>
+          </div>
+          <div class="badge">
+            <i class="fas fa-truck"></i>
+            <span>Free Shipping</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-column">
+      <h4>TechBuild</h4>
+      <p>Your trusted partner for premium computer components.</p>
+    </div>
+    <div class="footer-column">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#">Processors</a></li>
+        <li><a href="#">Graphics Cards</a></li>
+        <li><a href="#">Storage</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Warranty</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Contact</h4>
+      <p>📞 1-800-TECHBUILD</p>
+      <p>📧 support@techbuild.com</p>
+      <p>📍 123 Tech Street, Silicon Valley</p>
+    </div>
+  </footer>
+
+  <script src="../js/toast.js"></script>
+  <script src="../js/mobile-nav.js"></script>
+  <script src="../js/auth-header.js"></script>
+  <script src="../js/advanced-search.js"></script>
+  <script src="../js/checkout.js"></script>
+  <script src="../js/search-bar.js"></script>
+  <!-- Mobile Menu Script -->
+</body>
+</html>

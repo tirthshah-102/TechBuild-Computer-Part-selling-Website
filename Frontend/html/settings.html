@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes"/>
+  <title>Settings | TechBuild</title>
+  <link rel="stylesheet" href="../css/settings.css" />
+  <link rel="stylesheet" href="../css/mobile-header.css" />
+  <link rel="stylesheet" href="../css/mobile-responsive.css" />
+  <link rel="stylesheet" href="../css/advanced-search.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <a href="../html/home.html" class="logo">
+        <img src="/img/techbuild2.png" alt="TechBuild Logo">
+      </a>
+      <nav class="navbar" id="navbar">
+        <a href="../html/home.html" class="nav-link">
+          <i class="fas fa-home"></i>
+          <span>Home</span>
+        </a>
+        <a href="../html/products.html" class="nav-link">
+          <i class="fas fa-microchip"></i>
+          <span>Products</span>
+        </a>
+        <a href="../html/about.html" class="nav-link">
+          <i class="fas fa-info-circle"></i>
+          <span>About</span>
+        </a>
+        <a href="../html/contact.html" class="nav-link">
+          <i class="fas fa-envelope"></i>
+          <span>Contact</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="header-center">
+      <div class="search-container">
+        <input type="text" class="search-bar" placeholder="Search products, brands, categories..." />
+        <button class="search-btn" type="button">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <a href="../html/cart.html" class="cart-btn">
+        <i class="fas fa-shopping-cart"></i>
+        <span>Cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <a href="../html/login.html" class="auth-btn">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </a>
+    </div>
+  </header>
+  <script src="../js/mobile-nav.js"></script>
+  <script src="../js/auth-header.js"></script>
+
+  <!-- Main Content -->
+  <main class="settings-main">
+    <div class="settings-header">
+      <a href="dashboard.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i>
+        <span>Back to Dashboard</span>
+      </a>
+      <h1><i class="fas fa-cog"></i> Settings</h1>
+      <p>Manage your account preferences and profile information</p>
+    </div>
+
+    <div class="settings-content">
+      <!-- Profile Settings Section -->
+      <section class="settings-section">
+        <div class="section-header">
+          <h2><i class="fas fa-user"></i> Profile Information</h2>
+          <p>Update your personal details and contact information</p>
+        </div>
+        
+        <div class="settings-card">
+          <form class="settings-form" id="profileForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fullname">
+                  <i class="fas fa-user"></i>
+                  Full Name
+                </label>
+                <input type="text" id="fullname" value="Tirth Shah" required />
+              </div>
+              
+              <div class="form-group">
+                <label for="email">
+                  <i class="fas fa-envelope"></i>
+                  Email Address
+                </label>
+                <input type="email" id="email" value="tirth@example.com" disabled />
+                <small>Email cannot be changed. Contact support if needed.</small>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">
+                  <i class="fas fa-phone"></i>
+                  Phone Number
+                </label>
+                <input type="text" id="phone" value="9876543210" />
+              </div>
+              
+              <div class="form-group">
+                <label for="dateOfBirth">
+                  <i class="fas fa-calendar"></i>
+                  Date of Birth
+                </label>
+                <input type="date" id="dateOfBirth" />
+              </div>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="address">
+                <i class="fas fa-map-marker-alt"></i>
+                Shipping Address
+              </label>
+              <textarea id="address" rows="3">123 Tech Street, Mumbai, India</textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="save-btn">
+                <i class="fas fa-save"></i>
+                Save Changes
+              </button>
+              <button type="button" class="cancel-btn" onclick="resetForm()">
+                <i class="fas fa-times"></i>
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Security Settings Section -->
+      <section class="settings-section">
+        <div class="section-header">
+          <h2><i class="fas fa-shield-alt"></i> Security Settings</h2>
+          <p>Manage your password and account security</p>
+        </div>
+        
+        <div class="settings-card">
+          <div class="security-options">
+            <div class="security-item">
+              <div class="security-info">
+                <h3><i class="fas fa-lock"></i> Password</h3>
+                <p>Last changed 30 days ago</p>
+              </div>
+              <a href="../html/change-password.html" class="action-btn">
+                <i class="fas fa-edit"></i>
+                Change Password
+              </a>
+            </div>
+            
+            <div class="security-item">
+              <div class="security-info">
+                <h3><i class="fas fa-mobile-alt"></i> Two-Factor Authentication</h3>
+                <p>Add an extra layer of security to your account</p>
+              </div>
+              <button class="action-btn" onclick="toggleTwoFA()">
+                <i class="fas fa-plus"></i>
+                Enable 2FA
+              </button>
+            </div>
+            
+            <div class="security-item">
+              <div class="security-info">
+                <h3><i class="fas fa-sign-out-alt"></i> Active Sessions</h3>
+                <p>Manage devices signed into your account</p>
+              </div>
+              <button class="action-btn" onclick="viewSessions()">
+                <i class="fas fa-eye"></i>
+                View Sessions
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Preferences Section -->
+      <section class="settings-section">
+        <div class="section-header">
+          <h2><i class="fas fa-sliders-h"></i> Preferences</h2>
+          <p>Customize your TechBuild experience</p>
+        </div>
+        
+        <div class="settings-card">
+          <div class="preferences-grid">
+            <div class="preference-item">
+              <div class="preference-info">
+                <h3><i class="fas fa-bell"></i> Email Notifications</h3>
+                <p>Receive updates about orders and promotions</p>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="emailNotifications" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+            
+            <div class="preference-item">
+              <div class="preference-info">
+                <h3><i class="fas fa-mobile"></i> SMS Notifications</h3>
+                <p>Get order updates via text message</p>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="smsNotifications">
+                <span class="slider"></span>
+              </label>
+            </div>
+            
+            <div class="preference-item">
+              <div class="preference-info">
+                <h3><i class="fas fa-tag"></i> Marketing Emails</h3>
+                <p>Receive promotional offers and deals</p>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="marketingEmails" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+            
+            <div class="preference-item">
+              <div class="preference-info">
+                <h3><i class="fas fa-moon"></i> Dark Mode</h3>
+                <p>Switch to dark theme</p>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="darkMode">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Data & Privacy Section -->
+      <section class="settings-section">
+        <div class="section-header">
+          <h2><i class="fas fa-user-shield"></i> Data & Privacy</h2>
+          <p>Control your data and privacy settings</p>
+        </div>
+        
+        <div class="settings-card">
+          <div class="privacy-options">
+            <div class="privacy-item">
+              <div class="privacy-info">
+                <h3><i class="fas fa-download"></i> Download Your Data</h3>
+                <p>Get a copy of your account information and order history</p>
+              </div>
+              <button class="action-btn" onclick="requestDataDownload()">
+                <i class="fas fa-download"></i>
+                Request Download
+              </button>
+            </div>
+            
+            <div class="privacy-item danger">
+              <div class="privacy-info">
+                <h3><i class="fas fa-trash"></i> Delete Account</h3>
+                <p>Permanently delete your account and all associated data</p>
+              </div>
+              <button class="action-btn danger" onclick="confirmDeleteAccount()">
+                <i class="fas fa-trash"></i>
+                Delete Account
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-column">
+      <h4>TechBuild</h4>
+      <p>Your trusted partner for premium computer components.</p>
+    </div>
+    <div class="footer-column">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#">Processors</a></li>
+        <li><a href="#">Graphics Cards</a></li>
+        <li><a href="#">Storage</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Warranty</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Contact</h4>
+      <p>📞 1-800-TECHBUILD</p>
+      <p>📧 support@techbuild.com</p>
+      <p>📍 123 Tech Street, Silicon Valley</p>
+    </div>
+  </footer>
+
+  <script src="../js/settings.js"></script>
+  <script src="../js/search-bar.js"></script>
+</body>
+</html>

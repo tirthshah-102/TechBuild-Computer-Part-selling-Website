@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - TechBuild Admin</title>
+    <link rel="stylesheet" href="../css/admin-dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body data-theme="light">
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <i class="fas fa-microchip"></i>
+                    <h2>TechBuild</h2>
+                </div>
+            </div>
+            <div class="sidebar-menu">
+                <ul>
+                    <li><a href="admin-dashboard.html" class="nav-link active">
+                        <div class="nav-icon"><i class="fas fa-th-large"></i></div>
+                        <span>Dashboard</span>
+                        <div class="nav-indicator"></div>
+                    </a></li>
+                    <li><a href="admin-products.html" class="nav-link">
+                        <div class="nav-icon"><i class="fas fa-box"></i></div>
+                        <span>Products</span>
+                        <div class="nav-indicator"></div>
+                    </a></li>
+                    <li><a href="admin-orders.html" class="nav-link">
+                        <div class="nav-icon"><i class="fas fa-shopping-cart"></i></div>
+                        <span>Orders</span>
+                        <div class="nav-indicator"></div>
+                    </a></li>
+                    <li><a href="admin-users.html" class="nav-link">
+                        <div class="nav-icon"><i class="fas fa-users"></i></div>
+                        <span>Users</span>
+                        <div class="nav-indicator"></div>
+                    </a></li>
+                    <li class="sidebar-divider"></li>
+                    <li><a href="#" id="logoutBtn" class="nav-link logout-link">
+                        <div class="nav-icon"><i class="fas fa-sign-out-alt"></i></div>
+                        <span>Logout</span>
+                    </a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-left">
+                    <div class="header-title">
+                        <h1>Dashboard</h1>
+                        <p class="header-subtitle">Welcome back, Admin</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <div class="theme-toggle-container">
+                        <button class="theme-toggle" id="themeToggle">
+                            <i class="fas fa-sun light-icon"></i>
+                            <i class="fas fa-moon dark-icon"></i>
+                        </button>
+                    </div>
+                    <button id="refreshData" class="action-btn secondary">
+                        <i class="fas fa-sync-alt"></i> 
+                        <span>Refresh</span>
+                    </button>
+                    <button class="action-btn primary" id="headerLogout">
+                        <i class="fas fa-sign-out-alt"></i> 
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-container">
+                <div class="stat-card primary">
+                    <div class="stat-background">
+                        <div class="stat-pattern"></div>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-header">
+                            <div class="stat-info">
+                                <div class="stat-title">TOTAL REVENUE</div>
+                                <div class="stat-value">₹86,421</div>
+                                <div class="stat-change positive">
+                                    <i class="fas fa-arrow-up"></i>
+                                    +12% from last month
+                                </div>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-rupee-sign"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card success">
+                    <div class="stat-background">
+                        <div class="stat-pattern"></div>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-header">
+                            <div class="stat-info">
+                                <div class="stat-title">TOTAL CUSTOMERS</div>
+                                <div class="stat-value">87</div>
+                                <div class="stat-change positive">
+                                    <i class="fas fa-arrow-up"></i>
+                                    +8% from last month
+                                </div>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card warning">
+                    <div class="stat-background">
+                        <div class="stat-pattern"></div>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-header">
+                            <div class="stat-info">
+                                <div class="stat-title">TOTAL ORDERS</div>
+                                <div class="stat-value">142</div>
+                                <div class="stat-change positive">
+                                    <i class="fas fa-arrow-up"></i>
+                                    +15% from last month
+                                </div>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-container">
+                <div class="chart-row">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Revenue Overview</h3>
+                            <p class="chart-subtitle">Monthly revenue trends</p>
+                        </div>
+                        <div class="chart-content">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Category Distribution</h3>
+                            <p class="chart-subtitle">Sales by product category</p>
+                        </div>
+                        <div class="chart-content">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Orders -->
+            <div class="card modern-card">
+                <div class="card-header">
+                    <div class="card-title-section">
+                        <h3 class="card-title">Recent Orders</h3>
+                        <p class="card-subtitle">Latest customer orders</p>
+                    </div>
+                    <a href="admin-orders.html" class="view-all-btn">
+                        <span>View All</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="card-content">
+                    <div class="table-container">
+                        <table class="modern-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Recent orders will be rendered here by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../js/admin-dashboard.js"></script>
+</body>
+</html>

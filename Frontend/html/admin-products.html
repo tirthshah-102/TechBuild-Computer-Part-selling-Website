@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - TechBuild Admin</title>
+    <link rel="stylesheet" href="../css/admin-products.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-theme="light">
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <i class="fas fa-microchip"></i>
+                    <h2>TechBuild</h2>
+                </div>
+            </div>
+            <div class="sidebar-menu">
+                <ul>
+                    <li><a href="admin-dashboard.html" class="nav-link">
+                        <div class="nav-icon"><i class="fas fa-th-large"></i></div>
+                        <span>Dashboard</span>
+                        <div class="nav-indicator"></div>
+                    </a></li>
+                    <li><a href="admin-products.html" class="nav-link active">
+                        <div class="nav-icon"><i class="fas fa-box"></i></div>
+                        <span>Products</span>
+                        <div class="nav-indicator"></div>
+                    </a></li>
+                    <li><a href="admin-orders.html" class="nav-link">
+                        <div class="nav-icon"><i class="fas fa-shopping-cart"></i></div>
+                        <span>Orders</span>
+                        <div class="nav-indicator"></div>
+                    </a></li>
+                    <li><a href="admin-users.html" class="nav-link">
+                        <div class="nav-icon"><i class="fas fa-users"></i></div>
+                        <span>Users</span>
+                        <div class="nav-indicator"></div>
+                    </a></li>
+                    <li class="sidebar-divider"></li>
+                    <li><a href="#" id="logoutBtn" class="nav-link logout-link">
+                        <div class="nav-icon"><i class="fas fa-sign-out-alt"></i></div>
+                        <span>Logout</span>
+                    </a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-left">
+                    <div class="header-title">
+                        <h1>Products</h1>
+                        <p class="header-subtitle">Manage your product inventory</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <div class="theme-toggle-container">
+                        <button class="theme-toggle" id="themeToggle">
+                            <i class="fas fa-sun light-icon"></i>
+                            <i class="fas fa-moon dark-icon"></i>
+                        </button>
+                    </div>
+                    <button id="addProductBtn" class="action-btn primary">
+                        <i class="fas fa-plus"></i> 
+                        <span>Add Product</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Products Management Section -->
+            <div class="products-section">
+                <!-- Filters and Search -->
+                <div class="filters-container">
+                    <div class="search-section">
+                        <div class="search-input-group">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" id="searchProducts" class="search-input" placeholder="Search products by name, category, or brand...">
+                            <button class="clear-search-btn" id="clearSearch" style="display: none;">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="filters-section">
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="">All Categories</option>
+                            <option value="CPU">CPU</option>
+                            <option value="GPU">GPU</option>
+                            <option value="RAM">RAM</option>
+                            <option value="Storage">Storage</option>
+                            <option value="Motherboard">Motherboard</option>
+                            <option value="Cooling">Cooling</option>
+                            <option value="Power Supply">Power Supply</option>
+                            <option value="Case">Case</option>
+                            <option value="Accessories">Accessories</option>
+                        </select>
+                        
+                        <select id="statusFilter" class="filter-select">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                        
+                        <select id="stockFilter" class="filter-select">
+                            <option value="">All Stock</option>
+                            <option value="low">Low Stock (≤5)</option>
+                            <option value="medium">Medium Stock (6-50)</option>
+                            <option value="high">High Stock (>50)</option>
+                            <option value="out">Out of Stock</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Products Stats Cards -->
+                <div class="stats-container">
+                    <div class="stat-card primary">
+                        <div class="stat-content">
+                            <div class="stat-info">
+                                <div class="stat-title">TOTAL PRODUCTS</div>
+                                <div class="stat-value" id="totalProducts">0</div>
+                                <div class="stat-change">
+                                    <i class="fas fa-box"></i>
+                                    <span>Active inventory</span>
+                                </div>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-boxes"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card warning">
+                        <div class="stat-content">
+                            <div class="stat-info">
+                                <div class="stat-title">LOW STOCK</div>
+                                <div class="stat-value" id="lowStock">0</div>
+                                <div class="stat-change attention">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span>Needs attention</span>
+                                </div>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card danger">
+                        <div class="stat-content">
+                            <div class="stat-info">
+                                <div class="stat-title">OUT OF STOCK</div>
+                                <div class="stat-value" id="outOfStock">0</div>
+                                <div class="stat-change attention">
+                                    <i class="fas fa-times-circle"></i>
+                                    <span>Urgent restocking</span>
+                                </div>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-times-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card success">
+                        <div class="stat-content">
+                            <div class="stat-info">
+                                <div class="stat-title">CATEGORIES</div>
+                                <div class="stat-value" id="totalCategories">9</div>
+                                <div class="stat-change positive">
+                                    <i class="fas fa-tags"></i>
+                                    <span>Product categories</span>
+                                </div>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-tags"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Table -->
+                <div class="card modern-card">
+                    <div class="card-header">
+                        <div class="card-title-section">
+                            <h3 class="card-title">Product Inventory</h3>
+                            <p class="card-subtitle">Manage your product catalog</p>
+                        </div>
+                        <div class="table-actions">
+                            <button class="action-btn secondary" id="exportProducts">
+                                <i class="fas fa-download"></i>
+                                <span>Export</span>
+                            </button>
+                            <button class="action-btn secondary" id="refreshProducts">
+                                <i class="fas fa-sync-alt"></i>
+                                <span>Refresh</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="table-container">
+                            <table class="modern-table">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            <input type="checkbox" id="selectAll" class="checkbox">
+                                        </th>
+                                        <th>Product</th>
+                                        <th>Category</th>
+                                        <th>Price</th>
+                                        <th>Stock</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productsTableBody">
+                                    <!-- Products will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Pagination -->
+                        <div class="pagination-container">
+                            <div class="pagination-info">
+                                <span id="paginationInfo">Showing 0 of 0 products</span>
+                            </div>
+                            <div class="pagination">
+                                <button class="pagination-btn" id="prevPage" disabled>
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <div class="pagination-numbers" id="paginationNumbers">
+                                    <!-- Page numbers will be generated here -->
+                                </div>
+                                <button class="pagination-btn" id="nextPage" disabled>
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Add/Edit Product Modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fas fa-box"></i>
+                    <h2 id="modalTitle">Add New Product</h2>
+                </div>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <form id="productForm" class="modern-form">
+                    <input type="hidden" id="productId">
+                    
+                    <!-- Product Status and Basic Info -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-info-circle"></i>
+                            Basic Information
+                        </h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productStatus" class="form-label">
+                                    <i class="fas fa-toggle-on"></i>
+                                    Product Status
+                                </label>
+                                <select id="productStatus" class="form-input" required>
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="productCategory" class="form-label">
+                                    <i class="fas fa-tags"></i>
+                                    Category
+                                </label>
+                                <select id="productCategory" class="form-input" required>
+                                    <option value="">Select Category</option>
+                                    <option value="CPU">CPU</option>
+                                    <option value="GPU">GPU</option>
+                                    <option value="RAM">RAM</option>
+                                    <option value="Storage">Storage</option>
+                                    <option value="Motherboard">Motherboard</option>
+                                    <option value="Cooling">Cooling</option>
+                                    <option value="Power Supply">Power Supply</option>
+                                    <option value="Case">Case</option>
+                                    <option value="Accessories">Accessories</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group full-width">
+                                <label for="productName" class="form-label">
+                                    <i class="fas fa-cube"></i>
+                                    Product Name
+                                </label>
+                                <input type="text" id="productName" class="form-input" placeholder="Enter product name" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productBrand" class="form-label">
+                                    <i class="fas fa-copyright"></i>
+                                    Brand
+                                </label>
+                                <input type="text" id="productBrand" class="form-input" placeholder="Enter brand name" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pricing Section -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-dollar-sign"></i>
+                            Pricing & Stock
+                        </h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productMRP" class="form-label">
+                                    <i class="fas fa-tag"></i>
+                                    MRP (₹)
+                                </label>
+                                <input type="number" id="productMRP" class="form-input" placeholder="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="productPrice" class="form-label">
+                                    <i class="fas fa-rupee-sign"></i>
+                                    Selling Price (₹)
+                                </label>
+                                <input type="number" id="productPrice" class="form-input" placeholder="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-percentage"></i>
+                                    Discount (%)
+                                </label>
+                                <input type="text" id="productDiscount" class="form-input" readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productStock" class="form-label">
+                                    <i class="fas fa-boxes"></i>
+                                    Stock Quantity
+                                </label>
+                                <input type="number" id="productStock" class="form-input" placeholder="0" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Description Section -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-align-left"></i>
+                            Description
+                        </h3>
+                        
+                        <div class="form-group full-width">
+                            <textarea id="productDescription" class="form-input textarea" rows="4" placeholder="Enter detailed product description..." required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Images Section -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-images"></i>
+                            Product Images
+                        </h3>
+                        <p class="section-description">Upload up to 5 images. At least 2 images are required.</p>
+                        
+                        <div class="image-upload-section">
+                            <input type="file" id="imageUpload" class="image-input" accept="image/jpeg,image/jpg,image/png,image/gif,image/webp,image/bmp,image/tiff,image/svg+xml,image/avif,image/heic,image/heif" multiple required style="display: none;">
+                            <div class="upload-area">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <h4>Drag & Drop Images Here</h4>
+                                <p>or click to browse</p>
+                                <span class="file-info">Support: JPG, JPEG, PNG, GIF, WEBP, BMP, TIFF, SVG, AVIF, HEIC, HEIF (Max 5 images, 10MB each)</span>
+                            </div>
+                        </div>
+                        
+                        <div class="image-preview-grid"></div>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="action-btn secondary" id="cancelBtn">
+                    <i class="fas fa-times"></i>
+                    <span>Cancel</span>
+                </button>
+                <button type="submit" form="productForm" class="action-btn primary" id="saveProductBtn">
+                    <i class="fas fa-save"></i>
+                    <span>Save Product</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loader"></div>
+
+    <script src="../js/auth-header.js"></script>
+    <script src="../js/admin-products-modern.js"></script>
+</body>
+</html>

@@ -1,0 +1,505 @@
+/* =====================================================
+   MODERN MOBILE HEADER STYLES
+   Professional mobile-first header design
+   ===================================================== */
+
+/* Mobile Menu Toggle Button (Hamburger) - Always visible on mobile */
+.mobile-menu-toggle {
+  display: none;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0;
+  border-radius: 8px;
+  z-index: 1001;
+  transition: all 0.3s ease;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  flex-shrink: 0;
+}
+
+.mobile-menu-toggle:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(1.05);
+}
+
+.mobile-menu-toggle.active {
+  background: #00c3ff;
+}
+
+/* Mobile Header Enhancements */
+@media (max-width: 768px) {
+  .mobile-menu-toggle {
+    display: flex !important;
+  }
+  
+  /* Sticky header with shadow on scroll */
+  .header.scrolled {
+    box-shadow: 0 4px 20px rgba(10, 132, 255, 0.3);
+    padding: 10px 16px;
+  }
+  
+  .header.scrolled .logo img {
+    height: 32px;
+  }
+}
+
+/* Mobile Navigation Overlay */
+.mobile-nav-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.mobile-nav-overlay.active {
+  opacity: 1;
+}
+
+/* Mobile Navigation Menu */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 280px;
+  height: 100%;
+  background: linear-gradient(135deg, #0A84FF 0%, #0066cc 100%);
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  overflow-y: auto;
+  transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 20px 0;
+}
+
+.mobile-nav.active {
+  left: 0;
+}
+
+/* Mobile Nav Header */
+.mobile-nav-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px 20px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.mobile-nav-logo img {
+  height: 40px;
+  width: auto;
+}
+
+.mobile-nav-close {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 28px;
+  cursor: pointer;
+  padding: 5px;
+  line-height: 1;
+  transition: all 0.3s ease;
+}
+
+.mobile-nav-close:hover {
+  transform: rotate(90deg);
+  color: #00c3ff;
+}
+
+/* Mobile User Info Section */
+.mobile-user-info {
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0 15px 15px 15px;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+.mobile-user-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  font-size: 28px;
+  color: #fff;
+}
+
+.mobile-user-name {
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.mobile-user-email {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Mobile Auth Buttons (when not logged in) */
+.mobile-auth-buttons {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mobile-auth-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.mobile-login-btn {
+  background: #fff;
+  color: #0A84FF;
+}
+
+.mobile-register-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.mobile-auth-btn:hover {
+  transform: translateX(5px);
+}
+
+/* Mobile Navigation Links */
+.mobile-nav-links {
+  list-style: none;
+  padding: 15px 0;
+  margin: 0;
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 25px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border-left: 4px solid transparent;
+  position: relative;
+}
+
+.mobile-nav-link i {
+  font-size: 20px;
+  width: 24px;
+  text-align: center;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link.active {
+  background: rgba(255, 255, 255, 0.15);
+  border-left-color: #00c3ff;
+  padding-left: 30px;
+}
+
+/* Cart badge in mobile menu */
+.mobile-cart-badge {
+  background: #dc3545;
+  color: #fff;
+  border-radius: 50%;
+  min-width: 22px;
+  height: 22px;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  margin-left: auto;
+  padding: 0 6px;
+}
+
+/* Mobile Nav Section Headers */
+.mobile-nav-section {
+  padding: 15px 25px 8px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Mobile Logout Button */
+.mobile-logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 25px;
+  color: #fff;
+  background: rgba(220, 53, 69, 0.2);
+  border: none;
+  width: calc(100% - 30px);
+  margin: 15px 15px 0;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+  font-size: 16px;
+}
+
+.mobile-logout-btn i {
+  font-size: 20px;
+  width: 24px;
+  text-align: center;
+}
+
+.mobile-logout-btn:hover {
+  background: rgba(220, 53, 69, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Mobile Search Bar */
+.mobile-search-container {
+  display: none;
+  padding: 15px 20px;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.mobile-search-wrapper {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: #f5f5f5;
+  border-radius: 25px;
+  padding: 8px 15px;
+}
+
+.mobile-search-input {
+  flex: 1;
+  border: none;
+  background: none;
+  outline: none;
+  font-size: 14px;
+  color: #333;
+}
+
+.mobile-search-input::placeholder {
+  color: #999;
+}
+
+.mobile-search-btn {
+  background: #0A84FF;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.mobile-search-btn:hover {
+  background: #0066cc;
+  transform: scale(1.1);
+}
+
+/* =====================================================
+   RESPONSIVE BREAKPOINTS
+   ===================================================== */
+
+/* Tablets and below */
+@media (max-width: 1024px) {
+  .mobile-menu-toggle {
+    display: block;
+  }
+  
+  .mobile-nav-overlay,
+  .mobile-nav {
+    display: block;
+  }
+  
+  /* Hide desktop navigation on mobile */
+  .navbar {
+    display: none !important;
+  }
+  
+  /* NEW MOBILE HEADER LAYOUT: Logo(left) - Search(center) - Menu(right) */
+  .header {
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  /* Left: Logo */
+  .header-left {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    order: 1;
+  }
+  
+  .header-left .logo {
+    display: block !important;
+  }
+  
+  .header-left .logo img {
+    height: 32px;
+    width: auto;
+  }
+  
+  /* Hide menu button from left side */
+  .header-left .mobile-menu-toggle {
+    display: none !important;
+  }
+  
+  /* Center: Search bar */
+  .header-center {
+    flex: 1;
+    display: flex !important;
+    justify-content: center;
+    order: 2;
+    max-width: 200px;
+  }
+  
+  .header-center .search-container {
+    width: 100%;
+    max-width: none;
+    min-width: auto;
+  }
+  
+  .header-center .search-bar {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  
+  .header-center .search-btn {
+    padding: 8px 12px;
+  }
+  
+  /* Right: Menu button + hidden cart/auth */
+  .header-right {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    order: 3;
+  }
+  
+  /* Show menu button on right side */
+  .header-right .mobile-menu-toggle {
+    display: block !important;
+  }
+  
+  /* Hide cart and auth buttons from header on mobile */
+  .header-right .cart-btn,
+  .header-right .auth-btn {
+    display: none !important;
+  }
+  
+  .mobile-search-container {
+    display: none; /* Hide the separate mobile search */
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 768px) {
+  .header {
+    padding: 8px 12px;
+  }
+  
+  .header-left .logo img {
+    height: 28px;
+  }
+  
+  .mobile-menu-toggle {
+    padding: 8px;
+    font-size: 20px;
+  }
+  
+  .header-center {
+    max-width: 160px;
+  }
+  
+  .header-center .search-bar {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+  
+  .header-center .search-btn {
+    padding: 7px 10px;
+  }
+  
+  .mobile-nav {
+    width: 260px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .header {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  
+  .header-left .logo img {
+    height: 24px;
+  }
+  
+  .header-center {
+    max-width: 140px;
+  }
+  
+  .mobile-nav {
+    width: 240px;
+  }
+  
+  .mobile-menu-toggle {
+    padding: 6px;
+    font-size: 18px;
+  }
+}
+
+/* =====================================================
+   UTILITY CLASSES
+   ===================================================== */
+
+.mobile-only {
+  display: none;
+}
+
+.mobile-header-logo {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .mobile-only {
+    display: block;
+  }
+  
+  .desktop-only {
+    display: none !important;
+  }
+}

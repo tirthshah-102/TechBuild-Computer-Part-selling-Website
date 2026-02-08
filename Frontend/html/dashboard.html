@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes"/>
+  <title>User Dashboard | TechBuild</title>
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/mobile-header.css" />
+  <link rel="stylesheet" href="../css/mobile-responsive.css" />
+  <link rel="stylesheet" href="../css/advanced-search.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <a href="../html/home.html" class="logo">
+        <img src="/img/techbuild2.png" alt="TechBuild Logo">
+      </a>
+      <nav class="navbar" id="navbar">
+        <a href="../html/home.html" class="nav-link">
+          <i class="fas fa-home"></i>
+          <span>Home</span>
+        </a>
+        <a href="../html/products.html" class="nav-link">
+          <i class="fas fa-microchip"></i>
+          <span>Products</span>
+        </a>
+        <a href="../html/about.html" class="nav-link">
+          <i class="fas fa-info-circle"></i>
+          <span>About</span>
+        </a>
+        <a href="../html/contact.html" class="nav-link">
+          <i class="fas fa-envelope"></i>
+          <span>Contact</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="header-center">
+      <div class="search-container">
+        <input type="text" class="search-bar" placeholder="Search products, brands, categories..." />
+        <button class="search-btn" type="button">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <a href="../html/cart.html" class="cart-btn">
+        <i class="fas fa-shopping-cart"></i>
+        <span>Cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <a href="../html/login.html" class="auth-btn">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </a>
+    </div>
+  </header>
+
+  <script src="../js/auth-header.js"></script>
+  <script src="../js/duplicate-cleanup.js"></script>
+
+
+  <!-- Dashboard Content -->
+  <main class="dashboard-main">
+    <div class="dashboard-header">
+      <div class="welcome-section">
+        <h1>Welcome back, <span class="username">User</span>! 👋</h1>
+        <p class="welcome-subtitle">Here's what's happening with your account today</p>
+      </div>
+      <div class="user-stats">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-shopping-bag"></i>
+          </div>
+          <div class="stat-info">
+            <h3 id="totalOrders">0</h3>
+            <p>Total Orders</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div class="stat-info">
+            <h3 id="pendingOrders">0</h3>
+            <p>Pending Orders</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-sections">
+      <!-- Quick Actions Section -->
+      <section class="dashboard-section">
+        <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+        <div class="dashboard-grid">
+          <a href="orders.html" class="dashboard-card primary">
+            <div class="card-icon">
+              <i class="fas fa-box"></i>
+            </div>
+            <div class="card-content">
+              <h3>My Orders</h3>
+              <p>Track your purchases and delivery status</p>
+            </div>
+            <div class="card-arrow">
+              <i class="fas fa-chevron-right"></i>
+            </div>
+          </a>
+
+          <a href="../html/settings.html" class="dashboard-card">
+            <div class="card-icon">
+              <i class="fas fa-cog"></i>
+            </div>
+            <div class="card-content">
+              <h3>Settings</h3>
+              <p>Manage your profile and preferences</p>
+            </div>
+            <div class="card-arrow">
+              <i class="fas fa-chevron-right"></i>
+            </div>
+          </a>
+
+          <a href="../html/change-password.html" class="dashboard-card">
+            <div class="card-icon">
+              <i class="fas fa-lock"></i>
+            </div>
+            <div class="card-content">
+              <h3>Security</h3>
+              <p>Update your password and security settings</p>
+            </div>
+            <div class="card-arrow">
+              <i class="fas fa-chevron-right"></i>
+            </div>
+          </a>
+
+          <a href="../html/products.html" class="dashboard-card">
+            <div class="card-icon">
+              <i class="fas fa-shopping-cart"></i>
+            </div>
+            <div class="card-content">
+              <h3>Continue Shopping</h3>
+              <p>Browse our latest products and deals</p>
+            </div>
+            <div class="card-arrow">
+              <i class="fas fa-chevron-right"></i>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Recent Activity Section -->
+      <section class="dashboard-section">
+        <h2><i class="fas fa-history"></i> Recent Activity</h2>
+        <div class="activity-list">
+          <div class="activity-item">
+            <div class="activity-icon">
+              <i class="fas fa-package"></i>
+            </div>
+            <div class="activity-content">
+              <h4>Order #1234 shipped</h4>
+              <p>Your RTX 4070 Graphics Card is on its way</p>
+              <span class="activity-time">2 hours ago</span>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">
+              <i class="fas fa-user-edit"></i>
+            </div>
+            <div class="activity-content">
+              <h4>Profile updated</h4>
+              <p>Your shipping address was modified</p>
+              <span class="activity-time">1 day ago</span>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon">
+              <i class="fas fa-shopping-bag"></i>
+            </div>
+            <div class="activity-content">
+              <h4>Order #1233 completed</h4>
+              <p>Intel Core i7 processor delivered successfully</p>
+              <span class="activity-time">3 days ago</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Account Actions Section -->
+      <section class="dashboard-section">
+        <h2><i class="fas fa-user-circle"></i> Account</h2>
+        <div class="account-actions">
+          <button class="action-btn logout" id="logoutBtn">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-column">
+      <h4>TechBuild</h4>
+      <p>Your trusted partner for premium computer components.</p>
+    </div>
+    <div class="footer-column">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#">Processors</a></li>
+        <li><a href="#">Graphics Cards</a></li>
+        <li><a href="#">Storage</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Warranty</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Contact</h4>
+      <p>📞 1-800-TECHBUILD</p>
+      <p>📧 support@techbuild.com</p>
+      <p>📍 123 Tech Street, Silicon Valley</p>
+    </div>
+  </footer>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="../js/mobile-nav.js"></script>
+  <script src="../js/auth-header.js"></script>
+  <script src="../js/advanced-search.js"></script>
+  <script src="../js/dashboard.js"></script>
+  <script src="../js/search-bar.js"></script>
+</body>
+</html>

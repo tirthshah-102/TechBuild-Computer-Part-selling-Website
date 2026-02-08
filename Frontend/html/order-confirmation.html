@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes"/>
+  <title>Order Confirmed | TechBuild</title>
+  <link rel="stylesheet" href="../css/order-confirmation.css" />
+  <link rel="stylesheet" href="../css/mobile-header.css" />
+  <link rel="stylesheet" href="../css/mobile-responsive.css" />
+  <link rel="stylesheet" href="../css/advanced-search.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <a href="../html/home.html" class="logo">
+        <img src="/img/techbuild2.png" alt="TechBuild Logo">
+      </a>
+      <nav class="navbar" id="navbar">
+        <a href="../html/home.html" class="nav-link">
+          <i class="fas fa-home"></i>
+          <span>Home</span>
+        </a>
+        <a href="../html/products.html" class="nav-link">
+          <i class="fas fa-microchip"></i>
+          <span>Products</span>
+        </a>
+        <a href="../html/about.html" class="nav-link">
+          <i class="fas fa-info-circle"></i>
+          <span>About</span>
+        </a>
+        <a href="../html/contact.html" class="nav-link">
+          <i class="fas fa-envelope"></i>
+          <span>Contact</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="header-center">
+      <div class="search-container">
+        <input type="text" class="search-bar" placeholder="Search products, brands, categories..." />
+        <button class="search-btn" type="button">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <a href="../html/cart.html" class="cart-btn">
+        <i class="fas fa-shopping-cart"></i>
+        <span>Cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <a href="../html/login.html" class="auth-btn">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Order Confirmation Section -->
+  <main class="confirmation-main">
+    <!-- Success Animation -->
+    <div class="success-animation">
+      <div class="checkmark-container">
+        <div class="checkmark">
+          <div class="checkmark-circle"></div>
+          <div class="checkmark-stem"></div>
+          <div class="checkmark-kick"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Confirmation Content -->
+    <div class="confirmation-content">
+      <div class="confirmation-header">
+        <h1 class="confirmation-title">Order Confirmed!</h1>
+        <p class="confirmation-subtitle" id="thankUser">Thank you for your order!</p>
+        <p class="order-number">Order #<span id="orderNumber">TB-2025-001234</span></p>
+      </div>
+
+      <!-- Order Details Card -->
+      <div class="order-details-card">
+        <div class="card-header">
+          <h2>
+            <i class="fas fa-receipt"></i>
+            Order Summary
+          </h2>
+          <span class="status-badge processing">
+            <i class="fas fa-clock"></i>
+            Processing
+          </span>
+        </div>
+        
+        <div class="order-items" id="orderItems">
+          <!-- Order items will be populated by JavaScript -->
+        </div>
+
+        <div class="order-totals">
+          <div class="total-row">
+            <span>Subtotal:</span>
+            <span id="orderSubtotal">₹0</span>
+          </div>
+          <div class="total-row">
+            <span>Shipping:</span>
+            <span id="orderShipping">Free</span>
+          </div>
+          <div class="total-row">
+            <span>Tax:</span>
+            <span id="orderTax">₹0</span>
+          </div>
+          <div class="total-row final-total">
+            <span>Total:</span>
+            <span id="orderTotal">₹0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Delivery Information -->
+      <div class="delivery-info-card">
+        <h3>
+          <i class="fas fa-shipping-fast"></i>
+          Delivery Information
+        </h3>
+        <div class="delivery-timeline">
+          <div class="timeline-step active">
+            <div class="step-icon">
+              <i class="fas fa-check"></i>
+            </div>
+            <div class="step-content">
+              <h4>Order Confirmed</h4>
+              <p>Just now</p>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <div class="step-icon">
+              <i class="fas fa-box"></i>
+            </div>
+            <div class="step-content">
+              <h4>Preparing for Shipment</h4>
+              <p>1-2 business days</p>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <div class="step-icon">
+              <i class="fas fa-truck"></i>
+            </div>
+            <div class="step-content">
+              <h4>Out for Delivery</h4>
+              <p>3-5 business days</p>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <div class="step-icon">
+              <i class="fas fa-home"></i>
+            </div>
+            <div class="step-content">
+              <h4>Delivered</h4>
+              <p>Expected: 5-7 business days</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <a href="../html/orders.html" class="btn btn-secondary">
+          <i class="fas fa-list"></i>
+          Track Your Orders
+        </a>
+        <a href="../html/products.html" class="btn btn-primary">
+          <i class="fas fa-shopping-cart"></i>
+          Continue Shopping
+        </a>
+        <a href="../html/home.html" class="btn btn-outline">
+          <i class="fas fa-home"></i>
+          Back to Home
+        </a>
+      </div>
+
+      <!-- Additional Information -->
+      <div class="additional-info">
+        <div class="info-card">
+          <h4>
+            <i class="fas fa-envelope"></i>
+            Email Confirmation
+          </h4>
+          <p>A confirmation email has been sent to your registered email address with all order details.</p>
+        </div>
+        <div class="info-card">
+          <h4>
+            <i class="fas fa-headset"></i>
+            Need Help?
+          </h4>
+          <p>Contact our support team at <a href="mailto:support@techbuild.com">support@techbuild.com</a> or call 1-800-TECHBUILD</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-column">
+      <h4>TechBuild</h4>
+      <p>Your trusted partner for premium computer components.</p>
+    </div>
+    <div class="footer-column">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#">Processors</a></li>
+        <li><a href="#">Graphics Cards</a></li>
+        <li><a href="#">Storage</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Warranty</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Contact</h4>
+      <p>📞 1-800-TECHBUILD</p>
+      <p>📧 support@techbuild.com</p>
+      <p>📍 123 Tech Street, Silicon Valley</p>
+    </div>
+  </footer>
+
+  <script src="../js/mobile-nav.js"></script>
+  <script src="../js/auth-header.js"></script>
+  <script src="../js/advanced-search.js"></script>
+  <script src="../js/order-confirmation.js"></script>
+  <script src="../js/search-bar.js"></script>
+</body>
+</html>

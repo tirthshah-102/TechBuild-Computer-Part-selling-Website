@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes"/>
+  <title>TechBuild | Home</title>
+  <link rel="stylesheet" href="../css/home.css" />
+  <!-- Mobile Styles -->
+  <link rel="stylesheet" href="../css/mobile-header.css" />
+  <link rel="stylesheet" href="../css/mobile-responsive.css" />
+  <!-- Advanced Search CSS -->
+  <link rel="stylesheet" href="../css/advanced-search.css" />
+  <!-- Quick View Modal CSS -->
+  <link rel="stylesheet" href="../css/quick-view.css" />
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <!-- Mobile Menu Toggle (Left) -->
+    <div class="header-left">
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <a href="../html/home.html" class="logo">
+        <img src="/img/techbuild2.png" alt="TechBuild Logo">
+      </a>
+      <!-- Desktop Navigation -->
+      <nav class="navbar" id="navbar">
+        <a href="../html/home.html" class="nav-link active">
+          <i class="fas fa-home"></i>
+          <span>Home</span>
+        </a>
+        <a href="../html/products.html" class="nav-link">
+          <i class="fas fa-microchip"></i>
+          <span>Products</span>
+        </a>
+        <a href="../html/about.html" class="nav-link">
+          <i class="fas fa-info-circle"></i>
+          <span>About</span>
+        </a>
+        <a href="../html/contact.html" class="nav-link">
+          <i class="fas fa-envelope"></i>
+          <span>Contact</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Search (Center) -->
+    <div class="header-center">
+      <div class="search-container">
+        <input type="text" class="search-bar" placeholder="Search products..." />
+        <button class="search-btn" type="button">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Cart & Auth (Right) -->
+    <div class="header-right">
+      <a href="../html/cart.html" class="cart-btn">
+        <i class="fas fa-shopping-cart"></i>
+        <span>Cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <a href="../html/login.html" class="auth-btn">
+        <i class="fas fa-user"></i>
+        <span>Login / Register</span>
+      </a>
+    </div>
+  </header>
+  
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+  <nav class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-header">
+      <div class="mobile-nav-logo">
+        <img src="/img/techbuild2.png" alt="TechBuild Logo">
+      </div>
+      <button class="mobile-nav-close" id="mobileNavClose">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="../html/home.html" class="mobile-nav-link active"><i class="fas fa-home"></i><span>Home</span></a></li>
+      <li><a href="../html/products.html" class="mobile-nav-link"><i class="fas fa-shopping-bag"></i><span>Products</span></a></li>
+      <li><a href="../html/cart.html" class="mobile-nav-link"><i class="fas fa-shopping-cart"></i><span>Cart</span><span class="mobile-cart-badge" id="mobileCartBadge">0</span></a></li>
+      <li><a href="../html/orders.html" class="mobile-nav-link"><i class="fas fa-box"></i><span>My Orders</span></a></li>
+      <li><a href="../html/wishlist.html" class="mobile-nav-link"><i class="fas fa-heart"></i><span>Wishlist</span></a></li>
+      <li><a href="../html/dashboard.html" class="mobile-nav-link"><i class="fas fa-user-circle"></i><span>Dashboard</span></a></li>
+      <li><a href="../html/about.html" class="mobile-nav-link"><i class="fas fa-info-circle"></i><span>About Us</span></a></li>
+      <li><a href="../html/contact.html" class="mobile-nav-link"><i class="fas fa-envelope"></i><span>Contact</span></a></li>
+      <li><a href="../html/settings.html" class="mobile-nav-link"><i class="fas fa-cog"></i><span>Settings</span></a></li>
+    </ul>
+  </nav>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-icon">🚀</span>
+          <span class="badge-text">New Generation Components Available</span>
+        </div>
+        <h1 class="hero-title">
+          Unleash Your PC's <br>
+          <span class="gradient-text">True Potential</span>
+        </h1>
+        <p class="hero-description">
+          Experience cutting-edge performance with our premium selection of computer components. 
+          From high-end graphics cards to lightning-fast processors - build the PC of your dreams.
+        </p>
+        <div class="hero-cta">
+          <a href="../html/products.html" class="btn-primary shop-btn">
+            <span>Explore Products</span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+          <button class="btn-secondary guide-btn">
+            <span>PC Builder Guide</span>
+            <i class="fas fa-tools"></i>
+          </button>
+        </div>
+        <div class="hero-features">
+          <div class="feature-item">
+            <div class="feature-icon">⚡</div>
+            <div class="feature-text">
+              <strong>Lightning Fast</strong>
+              <span>Same-day delivery</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🛡️</div>
+            <div class="feature-text">
+              <strong>Warranty Protected</strong>
+              <span>Up to 5 years</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🎯</div>
+            <div class="feature-text">
+              <strong>Expert Verified</strong>
+              <span>Quality guaranteed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image-container">
+          <img src="/img/hero.png" alt="High-performance gaming PC setup" class="hero-image">
+          <div class="floating-cards">
+            <div class="spec-card card-1">
+              <div class="spec-icon">💻</div>
+              <div class="spec-info">
+                <span class="spec-label">Latest Intel i9</span>
+                <span class="spec-value">13th Gen</span>
+              </div>
+            </div>
+            <div class="spec-card card-2">
+              <div class="spec-icon">🎮</div>
+              <div class="spec-info">
+                <span class="spec-label">RTX 4090</span>
+                <span class="spec-value">Ultra Performance</span>
+              </div>
+            </div>
+            <div class="spec-card card-3">
+              <div class="spec-icon">⚡</div>
+              <div class="spec-info">
+                <span class="spec-label">DDR5 RAM</span>
+                <span class="spec-value">6400MHz</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Categories -->
+  <section class="categories">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Shop by Category</h2>
+        <p class="section-subtitle">Find the perfect components for your build</p>
+      </div>
+      <div class="category-grid" id="categoryGrid">
+        <!-- Categories will be loaded dynamically -->
+      </div>
+      <div class="category-showcase">
+        <div class="showcase-item">
+          <div class="showcase-icon">
+            <i class="fas fa-microchip"></i>
+          </div>
+          <h3>Latest CPUs</h3>
+          <p>Intel 13th Gen & AMD Ryzen 7000 series now available</p>
+          <a href="../html/products.html?category=CPU" class="showcase-link">
+            Shop Now <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+        <div class="showcase-item">
+          <div class="showcase-icon">
+            <i class="fas fa-tv"></i>
+          </div>
+          <h3>Graphics Cards</h3>
+          <p>RTX 40 series & RX 7000 series for ultimate gaming</p>
+          <a href="../html/products.html?category=GPU" class="showcase-link">
+            Shop Now <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+        <div class="showcase-item">
+          <div class="showcase-icon">
+            <i class="fas fa-hdd"></i>
+          </div>
+          <h3>Storage & Memory</h3>
+          <p>NVMe SSDs & DDR5 RAM for lightning-fast performance</p>
+          <a href="../html/products.html?category=Storage" class="showcase-link">
+            Shop Now <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section class="why-choose">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Why Choose TechBuild?</h2>
+      <p class="section-subtitle">Your trusted partner in building exceptional PCs</p>
+    </div>
+    <div class="why-choose-grid">
+      <div class="feature-card">
+        <div class="feature-icon-large">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <h3 class="feature-title">100% Genuine Products</h3>
+        <p class="feature-description">
+          Every component is sourced directly from authorized dealers with full manufacturer warranty.
+          No fake products, no compromises.
+        </p>
+        <div class="feature-highlight">
+          <span class="highlight-text">✓ Authorized Dealer</span>
+          <span class="highlight-text">✓ Full Warranty</span>
+        </div>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon-large">
+          <i class="fas fa-shipping-fast"></i>
+        </div>
+        <h3 class="feature-title">Lightning Fast Delivery</h3>
+        <p class="feature-description">
+          Get your components delivered anywhere in India within 24-48 hours with our express shipping network.
+        </p>
+        <div class="feature-highlight">
+          <span class="highlight-text">✓ Same Day Shipping</span>
+          <span class="highlight-text">✓ Free Delivery ₹2000+</span>
+        </div>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon-large">
+          <i class="fas fa-headset"></i>
+        </div>
+        <h3 class="feature-title">Expert Tech Support</h3>
+        <p class="feature-description">
+          Our certified technicians provide 24/7 support for compatibility, installation, and troubleshooting.
+        </p>
+        <div class="feature-highlight">
+          <span class="highlight-text">✓ 24/7 Support</span>
+          <span class="highlight-text">✓ Free Consultation</span>
+        </div>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon-large">
+          <i class="fas fa-tools"></i>
+        </div>
+        <h3 class="feature-title">Free PC Building Service</h3>
+        <p class="feature-description">
+          Purchase components worth ₹50,000+ and get free professional PC assembly at our service centers.
+        </p>
+        <div class="feature-highlight">
+          <span class="highlight-text">✓ Professional Assembly</span>
+          <span class="highlight-text">✓ Cable Management</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="stats-container">
+      <div class="stat-item">
+        <div class="stat-number">50,000+</div>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">99.8%</div>
+        <div class="stat-label">Satisfaction Rate</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">24hrs</div>
+        <div class="stat-label">Average Delivery</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">5 Years</div>
+        <div class="stat-label">Max Warranty</div>
+      </div>
+    </div>
+  </div>
+</section>
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <div class="container">
+      <div class="newsletter-content">
+        <div class="newsletter-text">
+          <h2 class="newsletter-title">Stay Ahead of the Game</h2>
+          <p class="newsletter-description">
+            Get exclusive deals, early access to new products, and expert PC building tips delivered straight to your inbox.
+          </p>
+          <div class="newsletter-benefits">
+            <div class="benefit-item">
+              <i class="fas fa-check-circle"></i>
+              <span>Exclusive member discounts</span>
+            </div>
+            <div class="benefit-item">
+              <i class="fas fa-check-circle"></i>
+              <span>Early access to sales</span>
+            </div>
+            <div class="benefit-item">
+              <i class="fas fa-check-circle"></i>
+              <span>Expert building guides</span>
+            </div>
+          </div>
+        </div>
+        <div class="newsletter-form">
+          <div class="form-container">
+            <h3>Join 25,000+ Tech Enthusiasts</h3>
+            <form class="subscription-form">
+              <div class="input-group">
+                <input type="email" class="email-input" placeholder="Enter your email address" required>
+                <button type="submit" class="subscribe-btn">
+                  <span>Subscribe</span>
+                  <i class="fas fa-paper-plane"></i>
+                </button>
+              </div>
+              <p class="privacy-note">
+                <i class="fas fa-lock"></i>
+                We respect your privacy. Unsubscribe at any time.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-logo">
+        <h3> 🖥️  TechBuild</h3>
+        <p>Your trusted partner for premium computer components.</p>
+        <div class="socials"> 🌐   💬   📸   🐦   🎥 </div>
+      </div>
+      <div>
+        <h4>Products</h4>
+        <ul>
+          <li>Processors</li><li>Graphics Cards</li><li>Memory & RAM</li><li>Storage</li>
+          <li>Motherboards</li><li>Cooling</li><li>Power Supplies</li><li>Cases</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li>Help Center</li><li>Order Status</li><li>Returns</li><li>Warranty</li>
+          <li>Technical Support</li><li>Build Guide</li><li>Contact Us</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact Info</h4>
+        <p> 📞  1-800-TECHBUILD</p>
+        <p> 📧  support@techbuild.com</p>
+        <p> 📍  123 Tech Street, Silicon Valley</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2024 TechBuild. All rights reserved. Built for excellence.</div>
+  </footer>
+  <script src="../js/toast.js"></script>
+  <script src="../js/advanced-search.js"></script>
+  <script src="../js/quick-view.js"></script>
+  <script src="../js/mobile-nav.js"></script>
+  <script src="../js/auth-header.js"></script>
+  <script src="../js/home.js"></script>
+</body>
+</html>

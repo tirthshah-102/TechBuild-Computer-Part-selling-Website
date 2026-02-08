@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders - TechBuild Admin</title>
+    <link rel="stylesheet" href="../css/admin-orders.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-theme="light">
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <i class="fas fa-microchip"></i>
+                    <h2>TechBuild</h2>
+                </div>
+            </div>
+            <div class="sidebar-menu">
+                <ul>
+                    <li><a href="admin-dashboard.html" class="nav-link">
+                        <div class="nav-icon"><i class="fas fa-th-large"></i></div>
+                        <span>Dashboard</span>
+                        <div class="nav-indicator"></div>
+                    </a></li>
+                    <li><a href="admin-products.html" class="nav-link">
+                        <div class="nav-icon"><i class="fas fa-box"></i></div>
+                        <span>Products</span>
+                        <div class="nav-indicator"></div>
+                    </a></li>
+                    <li><a href="admin-orders.html" class="nav-link active">
+                        <div class="nav-icon"><i class="fas fa-shopping-cart"></i></div>
+                        <span>Orders</span>
+                        <div class="nav-indicator"></div>
+                    </a></li>
+                    <li><a href="admin-users.html" class="nav-link">
+                        <div class="nav-icon"><i class="fas fa-users"></i></div>
+                        <span>Users</span>
+                        <div class="nav-indicator"></div>
+                    </a></li>
+                    <li class="sidebar-divider"></li>
+                    <li><a href="#" id="logoutBtn" class="nav-link logout-link">
+                        <div class="nav-icon"><i class="fas fa-sign-out-alt"></i></div>
+                        <span>Logout</span>
+                    </a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-left">
+                    <div class="header-title">
+                        <h1>Orders</h1>
+                        <p class="header-subtitle">Manage customer orders and fulfillment</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <div class="theme-toggle-container">
+                        <button class="theme-toggle" id="themeToggle">
+                            <i class="fas fa-sun light-icon"></i>
+                            <i class="fas fa-moon dark-icon"></i>
+                        </button>
+                    </div>
+                    <button id="refreshOrders" class="action-btn secondary">
+                        <i class="fas fa-sync-alt"></i> 
+                        <span>Refresh</span>
+                    </button>
+                    <button id="exportOrders" class="action-btn primary">
+                        <i class="fas fa-download"></i> 
+                        <span>Export Orders</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Orders Management Section -->
+            <div class="orders-section">
+                <!-- Filters and Search -->
+                <div class="filters-container">
+                    <div class="search-section">
+                        <div class="search-input-group">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" id="searchOrders" class="search-input" placeholder="Search orders by ID, customer name, or email...">
+                            <button class="clear-search-btn" id="clearSearch" style="display: none;">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="filters-section">
+                        <select id="statusFilter" class="filter-select">
+                            <option value="">All Status</option>
+                            <option value="processing">Processing</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="canceled">Canceled</option>
+                        </select>
+                        
+                        <select id="dateFilter" class="filter-select">
+                            <option value="">All Time</option>
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                            <option value="quarter">This Quarter</option>
+                        </select>
+                        
+                        <button class="filter-btn" id="clearFilters">
+                            <i class="fas fa-filter-circle-xmark"></i>
+                            Clear Filters
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Orders Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card total">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalOrders">0</div>
+                            <div class="stat-label">Total Orders</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card processing">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="processingOrders">0</div>
+                            <div class="stat-label">Processing</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card shipped">
+                        <div class="stat-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="shippedOrders">0</div>
+                            <div class="stat-label">Shipped</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card delivered">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="deliveredOrders">0</div>
+                            <div class="stat-label">Delivered</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orders Table -->
+                <div class="table-container">
+                    <div class="table-header">
+                        <div class="table-title">
+                            <h3>Orders</h3>
+                            <span class="table-count" id="ordersCount">0 orders</span>
+                        </div>
+                        <div class="table-actions">
+                            <div class="view-toggle">
+                                <button class="view-btn active" data-view="table">
+                                    <i class="fas fa-table"></i>
+                                </button>
+                                <button class="view-btn" data-view="grid">
+                                    <i class="fas fa-th-large"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper" id="tableView">
+                        <table class="orders-table">
+                            <thead>
+                                <tr>
+                                    <th class="sortable" data-sort="id">
+                                        Order ID
+                                        <i class="fas fa-sort sort-icon"></i>
+                                    </th>
+                                    <th class="sortable" data-sort="customer">
+                                        Customer
+                                        <i class="fas fa-sort sort-icon"></i>
+                                    </th>
+                                    <th class="sortable" data-sort="date">
+                                        Date
+                                        <i class="fas fa-sort sort-icon"></i>
+                                    </th>
+                                    <th class="sortable" data-sort="amount">
+                                        Amount
+                                        <i class="fas fa-sort sort-icon"></i>
+                                    </th>
+                                    <th class="sortable" data-sort="status">
+                                        Status
+                                        <i class="fas fa-sort sort-icon"></i>
+                                    </th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody">
+                                <!-- Orders will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Grid View (Initially Hidden) -->
+                    <div class="grid-wrapper" id="gridView" style="display: none;">
+                        <div class="orders-grid" id="ordersGridContainer">
+                            <!-- Order cards will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div class="loading-state" id="loadingState">
+                        <div class="loading-spinner">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </div>
+                        <p>Loading orders...</p>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div class="empty-state" id="emptyState" style="display: none;">
+                        <div class="empty-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h3>No orders found</h3>
+                        <p>There are no orders matching your current filters.</p>
+                        <button class="action-btn secondary" id="clearFiltersEmpty">
+                            <i class="fas fa-filter-circle-xmark"></i>
+                            Clear Filters
+                        </button>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination-container" id="paginationContainer">
+                        <div class="pagination-info">
+                            Showing <span id="showingStart">1</span>-<span id="showingEnd">10</span> of <span id="totalOrdersCount">0</span> orders
+                        </div>
+                        <div class="pagination" id="pagination">
+                            <!-- Pagination buttons will be generated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fas fa-receipt"></i>
+                    <h2>Order Details</h2>
+                </div>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="orderDetails">
+                <!-- Order details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Bulk Actions Modal -->
+    <div class="modal-overlay" id="bulkActionsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fas fa-tasks"></i>
+                    <h2>Bulk Actions</h2>
+                </div>
+                <button class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Select an action to apply to <span id="selectedCount">0</span> selected orders:</p>
+                <div class="bulk-actions">
+                    <button class="action-btn secondary" data-action="processing">
+                        <i class="fas fa-clock"></i>
+                        Mark as Processing
+                    </button>
+                    <button class="action-btn warning" data-action="shipped">
+                        <i class="fas fa-truck"></i>
+                        Mark as Shipped
+                    </button>
+                    <button class="action-btn success" data-action="delivered">
+                        <i class="fas fa-check-circle"></i>
+                        Mark as Delivered
+                    </button>
+                    <button class="action-btn danger" data-action="canceled">
+                        <i class="fas fa-times-circle"></i>
+                        Mark as Canceled
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update Status Modal -->
+    <div class="modal-overlay" id="updateStatusModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fas fa-edit"></i>
+                    <h2>Update Order Status</h2>
+                </div>
+                <button class="modal-close" id="closeStatusModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="status-update-form">
+                    <div class="form-group">
+                        <label for="currentStatus" class="form-label">Current Status</label>
+                        <div class="current-status-display" id="currentStatusDisplay">
+                            <span class="status-badge" id="currentStatusBadge">pending</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="newStatusSelect" class="form-label">New Status</label>
+                        <select id="newStatusSelect" class="filter-select">
+                            <option value="pending">Pending</option>
+                            <option value="processing">Processing</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="canceled">Canceled</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="action-btn secondary" id="cancelStatusUpdate">
+                    <i class="fas fa-times"></i>
+                    <span>Cancel</span>
+                </button>
+                <button type="button" class="action-btn primary" id="confirmStatusUpdate">
+                    <i class="fas fa-check"></i>
+                    <span>Update Status</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/admin-orders.js"></script>
+</body>
+</html>

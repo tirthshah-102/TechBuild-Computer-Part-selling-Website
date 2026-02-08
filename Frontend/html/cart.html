@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes"/>
+  <title>Shopping Cart - TechBuild</title>
+  <link rel="stylesheet" href="../css/cart.css" />
+  <link rel="stylesheet" href="../css/mobile-header.css" />
+  <link rel="stylesheet" href="../css/mobile-responsive.css" />
+  <link rel="stylesheet" href="../css/advanced-search.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <a href="../html/home.html" class="logo">
+        <img src="/img/techbuild2.png" alt="TechBuild Logo">
+      </a>
+      <nav class="navbar" id="navbar">
+        <a href="../html/home.html" class="nav-link">
+          <i class="fas fa-home"></i>
+          <span>Home</span>
+        </a>
+        <a href="../html/products.html" class="nav-link">
+          <i class="fas fa-microchip"></i>
+          <span>Products</span>
+        </a>
+        <a href="../html/about.html" class="nav-link">
+          <i class="fas fa-info-circle"></i>
+          <span>About</span>
+        </a>
+        <a href="../html/contact.html" class="nav-link">
+          <i class="fas fa-envelope"></i>
+          <span>Contact</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="header-center">
+      <div class="search-container">
+        <input type="text" class="search-bar" placeholder="Search products, brands, categories..." />
+        <button class="search-btn" type="button">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <a href="../html/cart.html" class="cart-btn active">
+        <i class="fas fa-shopping-cart"></i>
+        <span>Cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <a href="../html/login.html" class="auth-btn">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Breadcrumb Navigation -->
+  <div class="breadcrumb">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb-list">
+          <li><a href="../html/home.html"><i class="fas fa-home"></i> Home</a></li>
+          <li><i class="fas fa-chevron-right"></i></li>
+          <li class="active"><i class="fas fa-shopping-cart"></i> Shopping Cart</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main Cart Content -->
+  <main class="cart-main">
+    <div class="container">
+      
+      <!-- Cart Header -->
+      <div class="cart-header">
+        <h1 class="cart-title">
+          <i class="fas fa-shopping-cart"></i>
+          Your Shopping Cart
+        </h1>
+        <div class="cart-actions">
+          <button class="continue-shopping-btn" onclick="window.location.href='../html/products.html'">
+            <i class="fas fa-arrow-left"></i>
+            Continue Shopping
+          </button>
+          <button class="clear-cart-btn" onclick="clearCart()" id="clearCartBtn">
+            <i class="fas fa-trash-alt"></i>
+            Clear Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Cart Content -->
+      <div class="cart-layout">
+        
+        <!-- Cart Items Section -->
+        <section class="cart-items-section">
+          <div class="cart-items-header">
+            <h2>Items in Your Cart</h2>
+            <span class="items-count" id="itemsCount">0 items</span>
+          </div>
+          
+          <!-- Empty Cart State -->
+          <div class="empty-cart" id="emptyCart" style="display: none;">
+            <div class="empty-cart-icon">
+              <i class="fas fa-shopping-cart"></i>
+            </div>
+            <h3>Your cart is empty</h3>
+            <p>Looks like you haven't added any items to your cart yet.</p>
+            <button class="shop-now-btn" onclick="window.location.href='../html/products.html'">
+              <i class="fas fa-shopping-bag"></i>
+              Shop Now
+            </button>
+          </div>
+
+          <!-- Cart Items List -->
+          <div class="cart-items" id="cartItems">
+            <!-- Cart items will be dynamically populated by JavaScript -->
+          </div>
+
+          <!-- Shipping Options -->
+          <div class="shipping-options" id="shippingOptions" style="display: none;">
+            <h3><i class="fas fa-truck"></i> Shipping Options</h3>
+            <div class="shipping-methods">
+              <div class="shipping-method">
+                <input type="radio" id="standard" name="shipping" value="0" checked>
+                <label for="standard">
+                  <div class="method-info">
+                    <span class="method-name">Standard Delivery</span>
+                    <span class="method-time">5-7 business days</span>
+                  </div>
+                  <span class="method-price">Free</span>
+                </label>
+              </div>
+              <div class="shipping-method">
+                <input type="radio" id="express" name="shipping" value="299">
+                <label for="express">
+                  <div class="method-info">
+                    <span class="method-name">Express Delivery</span>
+                    <span class="method-time">2-3 business days</span>
+                  </div>
+                  <span class="method-price">₹299</span>
+                </label>
+              </div>
+              <div class="shipping-method">
+                <input type="radio" id="overnight" name="shipping" value="599">
+                <label for="overnight">
+                  <div class="method-info">
+                    <span class="method-name">Overnight Delivery</span>
+                    <span class="method-time">Next business day</span>
+                  </div>
+                  <span class="method-price">₹599</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Cart Summary Section -->
+        <aside class="cart-summary">
+          <div class="summary-header">
+            <h3><i class="fas fa-receipt"></i> Order Summary</h3>
+          </div>
+          
+          <div class="summary-content">
+            <div class="summary-row">
+              <span>Subtotal (<span id="totalItems">0</span> items)</span>
+              <span class="amount">₹<span id="subtotal">0</span></span>
+            </div>
+            
+            <div class="summary-row">
+              <span>Shipping</span>
+              <span class="amount" id="shippingAmount">Free</span>
+            </div>
+            
+            <div class="summary-row discount-row" id="discountRow" style="display: none;">
+              <span>Discount</span>
+              <span class="amount discount">-₹<span id="discountAmount">0</span></span>
+            </div>
+            
+            <div class="summary-divider"></div>
+            
+            <div class="summary-row total-row">
+              <span>Total</span>
+              <span class="amount total">₹<span id="totalAmount">0</span></span>
+            </div>
+          </div>
+
+          <!-- Promo Code Section -->
+          <div class="promo-section">
+            <div class="promo-input-group">
+              <input type="text" id="promoCode" placeholder="Enter promo code">
+              <button class="apply-promo-btn" onclick="applyPromoCode()">
+                <i class="fas fa-tag"></i>
+                Apply
+              </button>
+            </div>
+            <div class="promo-message" id="promoMessage"></div>
+          </div>
+
+          <!-- Checkout Button -->
+          <div class="checkout-section">
+            <button class="checkout-btn" id="checkoutBtn" onclick="proceedToCheckout()">
+              <i class="fas fa-credit-card"></i>
+              Proceed to Checkout
+            </button>
+            
+            <div class="security-badges">
+              <div class="security-badge">
+                <i class="fas fa-shield-alt"></i>
+                <span>Secure Checkout</span>
+              </div>
+              <div class="security-badge">
+                <i class="fas fa-undo"></i>
+                <span>Easy Returns</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recommended Products -->
+          <div class="recommended-section">
+            <h4><i class="fas fa-star"></i> You might also like</h4>
+            <div class="recommended-products" id="recommendedProducts">
+              <!-- Recommended products will be loaded here -->
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h4>TechBuild</h4>
+          <p>Your trusted partner for premium computer components and the latest technology.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="../html/products.html">All Products</a></li>
+            <li><a href="../html/about.html">About Us</a></li>
+            <li><a href="../html/contact.html">Contact</a></li>
+            <li><a href="#">Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Customer Service</h4>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Returns & Exchanges</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Warranty</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Contact Info</h4>
+          <div class="contact-info">
+            <p><i class="fas fa-phone"></i> 1-800-TECHBUILD</p>
+            <p><i class="fas fa-envelope"></i> support@techbuild.com</p>
+            <p><i class="fas fa-map-marker-alt"></i> 123 Tech Street, Silicon Valley</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 TechBuild. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/mobile-nav.js"></script>
+  <script src="../js/auth-header.js"></script>
+  <script src="../js/advanced-search.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/search-bar.js"></script>
+</body>
+</html>

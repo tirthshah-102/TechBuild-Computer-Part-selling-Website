@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes"/>
+  <title>Products - TechBuild</title>
+  <link rel="stylesheet" href="../css/products.css" />
+  <!-- Mobile Styles -->
+  <link rel="stylesheet" href="../css/mobile-header.css" />
+  <link rel="stylesheet" href="../css/mobile-responsive.css" />
+  <!-- Advanced Search CSS -->
+  <link rel="stylesheet" href="../css/advanced-search.css" />
+  <!-- Quick View Modal CSS -->
+  <link rel="stylesheet" href="../css/quick-view.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <a href="../html/home.html" class="logo">
+        <img src="/img/techbuild2.png" alt="TechBuild Logo">
+      </a>
+      <nav class="navbar" id="navbar">
+        <a href="../html/home.html" class="nav-link">
+          <i class="fas fa-home"></i>
+          <span>Home</span>
+        </a>
+        <a href="../html/products.html" class="nav-link active">
+          <i class="fas fa-microchip"></i>
+          <span>Products</span>
+        </a>
+        <a href="../html/about.html" class="nav-link">
+          <i class="fas fa-info-circle"></i>
+          <span>About</span>
+        </a>
+        <a href="../html/contact.html" class="nav-link">
+          <i class="fas fa-envelope"></i>
+          <span>Contact</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="header-center">
+      <div class="search-container">
+        <input type="text" class="search-bar" placeholder="Search products, brands, categories..." />
+        <button class="search-btn" type="button">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <a href="../html/cart.html" class="cart-btn">
+        <i class="fas fa-shopping-cart"></i>
+        <span>Cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <a href="../html/login.html" class="auth-btn">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="products-hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Premium PC Components</h1>
+        <p>Discover the latest and greatest in computer hardware</p>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-number">1000+</span>
+            <span class="stat-label">Products</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">50+</span>
+            <span class="stat-label">Brands</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">24/7</span>
+            <span class="stat-label">Support</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <!-- Filter Sidebar -->
+    <aside class="filters" id="filtersSidebar">
+      <div class="filters-header">
+        <h3><i class="fas fa-filter"></i> Filter Products</h3>
+        <button class="close-filters-btn" id="closeFilters" aria-label="Close Filters">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <!-- Price Range -->
+      <div class="filter-group">
+        <h4><i class="fas fa-rupee-sign"></i> Price Range</h4>
+        <div class="price-range-container">
+          <label for="priceRange">Up to ₹<span id="priceValue">10,00,000</span></label>
+          <input type="range" id="priceRange" min="1000" max="1000000" value="1000000" step="5000">
+          <div class="price-indicators">
+            <span>₹1K</span>
+            <span>₹1000K</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div class="filter-group">
+        <h4><i class="fas fa-th-large"></i> Category</h4>
+        <div class="category-grid">
+          <label class="category-option">
+            <input type="checkbox" class="category-filter" value="CPU">
+            <span class="category-card">
+              <i class="fas fa-microchip"></i>
+              <span>CPU</span>
+            </span>
+          </label>
+          <label class="category-option">
+            <input type="checkbox" class="category-filter" value="GPU">
+            <span class="category-card">
+              <i class="fas fa-tv"></i>
+              <span>GPU</span>
+            </span>
+          </label>
+          <label class="category-option">
+            <input type="checkbox" class="category-filter" value="RAM">
+            <span class="category-card">
+              <i class="fas fa-memory"></i>
+              <span>RAM</span>
+            </span>
+          </label>
+          <label class="category-option">
+            <input type="checkbox" class="category-filter" value="Storage">
+            <span class="category-card">
+              <i class="fas fa-hdd"></i>
+              <span>Storage</span>
+            </span>
+          </label>
+          <label class="category-option">
+            <input type="checkbox" class="category-filter" value="Motherboard">
+            <span class="category-card">
+              <i class="fas fa-chess-board"></i>
+              <span>Motherboard</span>
+            </span>
+          </label>
+          <label class="category-option">
+            <input type="checkbox" class="category-filter" value="Cooling">
+            <span class="category-card">
+              <i class="fas fa-fan"></i>
+              <span>Cooling</span>
+            </span>
+          </label>
+          <label class="category-option">
+            <input type="checkbox" class="category-filter" value="Power Supply">
+            <span class="category-card">
+              <i class="fas fa-plug"></i>
+              <span>PSU</span>
+            </span>
+          </label>
+          <label class="category-option">
+            <input type="checkbox" class="category-filter" value="Case">
+            <span class="category-card">
+              <i class="fas fa-desktop"></i>
+              <span>Case</span>
+            </span>
+          </label>
+          <label class="category-option">
+            <input type="checkbox" class="category-filter" value="Accessories">
+            <span class="category-card">
+              <i class="fas fa-gamepad"></i>
+              <span>Accessories</span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Rating -->
+      <div class="filter-group">
+        <h4><i class="fas fa-star"></i> Rating</h4>
+        <div class="rating-filters">
+          <label class="rating-option">
+            <input type="checkbox" class="rating-filter" value="4">
+            <span class="rating-display">
+              <span class="stars">★★★★☆</span>
+              <span class="rating-text">4+ Stars</span>
+            </span>
+          </label>
+          <label class="rating-option">
+            <input type="checkbox" class="rating-filter" value="3">
+            <span class="rating-display">
+              <span class="stars">★★★☆☆</span>
+              <span class="rating-text">3+ Stars</span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Discount -->
+      <div class="filter-group">
+        <h4><i class="fas fa-percentage"></i> Discount</h4>
+        <div class="discount-options">
+          <label class="discount-option">
+            <input type="checkbox" class="discount-filter" value="10">
+            <span class="discount-badge">10% OFF+</span>
+          </label>
+          <label class="discount-option">
+            <input type="checkbox" class="discount-filter" value="25">
+            <span class="discount-badge">25% OFF+</span>
+          </label>
+          <label class="discount-option">
+            <input type="checkbox" class="discount-filter" value="50">
+            <span class="discount-badge">50% OFF+</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Clear Button -->
+      <button id="clearFilters" class="clear-btn">
+        <i class="fas fa-trash-alt"></i>
+        Clear All Filters
+      </button>
+    </aside>
+
+
+    <!-- Product Area -->
+    <section class="products-area">
+      <div class="products-header">
+        <div class="results-info">
+          <h2>All Products</h2>
+          <p id="resultsCount">Showing all products</p>
+        </div>
+        <div class="sort-controls">
+          <div class="sort-dropdown">
+            <label for="sortSelect">
+              <i class="fas fa-sort"></i>
+              Sort by:
+            </label>
+            <select id="sortSelect">
+              <option value="default">Featured</option>
+              <option value="priceLowHigh">Price: Low to High</option>
+              <option value="priceHighLow">Price: High to Low</option>
+              <option value="nameAZ">Name: A to Z</option>
+              <option value="nameZA">Name: Z to A</option>
+              <option value="rating">Highest Rated</option>
+              <option value="newest">Newest First</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <!-- Product cards will be rendered by JS -->
+        <!-- Sample product card for demonstration -->
+        <div class="product-card" style="display: none;">
+          <div class="product-image">
+            <img src="../img/sample-product.jpg" alt="Product">
+            <div class="product-badges">
+              <span class="badge sale">Sale</span>
+              <span class="badge new">New</span>
+            </div>
+            <div class="product-overlay">
+              <button class="quick-view-btn">
+                <i class="fas fa-eye"></i>
+                Quick View
+              </button>
+              <button class="wishlist-btn">
+                <i class="far fa-heart"></i>
+              </button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-category">Graphics Cards</div>
+            <h3 class="product-name">NVIDIA RTX 4070 Super</h3>
+            <div class="product-rating">
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="far fa-star"></i>
+              </div>
+              <span class="rating-count">(24 reviews)</span>
+            </div>
+            <div class="product-price">
+              <span class="current-price">₹65,999</span>
+              <span class="original-price">₹75,999</span>
+              <span class="discount">13% OFF</span>
+            </div>
+            <div class="product-actions">
+              <button class="add-to-cart-btn">
+                <i class="fas fa-shopping-cart"></i>
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading Spinner -->
+      <div class="loading-spinner" id="loadingSpinner">
+        <div class="spinner"></div>
+        <p>Loading products...</p>
+      </div>
+
+      <!-- Load More Button -->
+      <div class="load-more-container">
+        <button class="load-more-btn" id="loadMoreBtn">
+          <i class="fas fa-plus"></i>
+          Load More Products
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>TechBuild</h3>
+          <p>Your trusted partner for premium computer components and expert PC building solutions.</p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h4>Products</h4>
+          <ul class="footer-links">
+            <li><a href="#">Processors</a></li>
+            <li><a href="#">Graphics Cards</a></li>
+            <li><a href="#">Memory & RAM</a></li>
+            <li><a href="#">Storage Devices</a></li>
+            <li><a href="#">Motherboards</a></li>
+            <li><a href="#">Cooling Systems</a></li>
+            <li><a href="#">Power Supplies</a></li>
+            <li><a href="#">PC Cases</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Support</h4>
+          <ul class="footer-links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Order Tracking</a></li>
+            <li><a href="#">Returns & Refunds</a></li>
+            <li><a href="#">Warranty Info</a></li>
+            <li><a href="#">Technical Support</a></li>
+            <li><a href="#">PC Build Guide</a></li>
+            <li><a href="#">Live Chat</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Contact Info</h4>
+          <ul>
+            <li><i class="fas fa-phone"></i> +91 80-2345-6789</li>
+            <li><i class="fas fa-envelope"></i> support@techbuild.com</li>
+            <li><i class="fas fa-map-marker-alt"></i> Parul University, Post Limda, Waghodia, Gujarat 391760</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 TechBuild. All rights reserved. | Privacy Policy | Terms of Service</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/mobile-nav.js"></script>
+  <script src="../js/auth-header.js"></script>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="../js/toast.js"></script>
+  <script src="../js/quick-view.js"></script>
+  <script src="../js/products.js"></script>
+  <script src="../js/search-bar.js"></script>
+</body>
+</html>

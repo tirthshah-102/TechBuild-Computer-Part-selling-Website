@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Contact Us - TechBuild</title>
+      <link rel="stylesheet" href="../css/contact.css" />
+  <link rel="stylesheet" href="../css/mobile-header.css" />
+  <link rel="stylesheet" href="../css/mobile-responsive.css" />
+  <!-- Advanced Search CSS -->
+  <link rel="stylesheet" href="../css/advanced-search.css" />
+  <!-- Chatbot CSS -->
+  <link rel="stylesheet" href="../css/chatbot.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <a href="../html/home.html" class="logo">
+          <img src="/img/techbuild2.png" alt="TechBuild Logo">
+        </a>
+        <nav class="navbar" id="navbar">
+          <a href="../html/home.html" class="nav-link">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+          </a>
+          <a href="../html/products.html" class="nav-link">
+            <i class="fas fa-microchip"></i>
+            <span>Products</span>
+          </a>
+          <a href="../html/about.html" class="nav-link">
+            <i class="fas fa-info-circle"></i>
+            <span>About</span>
+          </a>
+          <a href="../html/contact.html" class="nav-link active">
+            <i class="fas fa-envelope"></i>
+            <span>Contact</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="header-center">
+        <div class="search-container">
+          <input type="text" class="search-bar" placeholder="Search products, brands, categories..." />
+          <button class="search-btn" type="button">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <a href="../html/cart.html" class="cart-btn">
+          <i class="fas fa-shopping-cart"></i>
+          <span>Cart</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+        <a href="../html/login.html" class="auth-btn">
+          <i class="fas fa-user"></i>
+          <span>Account</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="contact-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Get in Touch</h1>
+                <p>We're here to help with all your PC building needs</p>
+                <div class="breadcrumb">
+                    <a href="home.html">Home</a> 
+                    <i class="fas fa-chevron-right"></i> 
+                    <span>Contact Us</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Methods -->
+    <section class="contact-methods">
+        <div class="container">
+            <div class="methods-grid">
+                <div class="method-card">
+                    <div class="method-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>Call Us</h3>
+                    <p>Speak directly with our experts</p>
+                    <div class="contact-details">
+                        <strong>+91 80-2345-6789</strong>
+                        <span>Mon-Sat: 9:00 AM - 9:00 PM</span>
+                        <span>Sunday: 10:00 AM - 6:00 PM</span>
+                    </div>
+                </div>
+                
+                <div class="method-card">
+                    <div class="method-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email Us</h3>
+                    <p>Get detailed responses to your queries</p>
+                    <div class="contact-details">
+                        <strong>support@techbuild.com</strong>
+                        <span>Response within 2-4 hours</span>
+                        <span>24/7 email support</span>
+                    </div>
+                </div>
+                
+                <div class="method-card">
+                    <div class="method-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Live Chat</h3>
+                    <p>Instant assistance for quick questions</p>
+                    <div class="contact-details">
+                        <button class="chat-btn" id="liveChatBtn">
+                            <i class="fas fa-comment-dots"></i>
+                            Start Chat
+                        </button>
+                        <span>Average response: 30 seconds</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="contact-main">
+        <div class="container">
+            <div class="contact-content">
+                <!-- Contact Form -->
+                <div class="contact-form-section">
+                    <div class="form-header">
+                        <h2>Send Us a Message</h2>
+                        <p>Fill out the form below and we'll get back to you as soon as possible</p>
+                    </div>
+                    
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <div class="input-group">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" id="firstName" name="firstName" required>
+                                </div>
+                                <span class="error-message" id="firstNameError"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <div class="input-group">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" id="lastName" name="lastName" required>
+                                </div>
+                                <span class="error-message" id="lastNameError"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <div class="input-group">
+                                    <i class="fas fa-envelope"></i>
+                                    <input type="email" id="email" name="email" required>
+                                </div>
+                                <span class="error-message" id="emailError"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <div class="input-group">
+                                    <i class="fas fa-phone"></i>
+                                    <input type="tel" id="phone" name="phone">
+                                </div>
+                                <span class="error-message" id="phoneError"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <div class="select-group">
+                                <i class="fas fa-tag"></i>
+                                <select id="subject" name="subject" required>
+                                    <option value="">Select a subject</option>
+                                    <option value="general">General Inquiry</option>
+                                    <option value="product">Product Question</option>
+                                    <option value="order">Order Support</option>
+                                    <option value="technical">Technical Support</option>
+                                    <option value="warranty">Warranty Claim</option>
+                                    <option value="partnership">Business Partnership</option>
+                                    <option value="feedback">Feedback</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <span class="error-message" id="subjectError"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="orderNumber">Order Number (if applicable)</label>
+                            <div class="input-group">
+                                <i class="fas fa-shopping-bag"></i>
+                                <input type="text" id="orderNumber" name="orderNumber" placeholder="e.g., TB-12345">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <div class="textarea-group">
+                                <i class="fas fa-comment"></i>
+                                <textarea id="message" name="message" rows="6" placeholder="Please provide detailed information about your inquiry..." required></textarea>
+                            </div>
+                            <div class="char-count">
+                                <span id="charCount">0</span>/500 characters
+                            </div>
+                            <span class="error-message" id="messageError"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="newsletter" name="newsletter">
+                                <span class="checkmark"></span>
+                                Subscribe to our newsletter for updates and exclusive offers
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
+                            <span class="btn-text">
+                                <i class="fas fa-paper-plane"></i>
+                                Send Message
+                            </span>
+                            <div class="btn-loader" style="display: none;">
+                                <i class="fas fa-spinner fa-spin"></i>
+                            </div>
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="contact-info-section">
+                    <div class="info-card">
+                        <h3>Contact Information</h3>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <strong>Address</strong>
+                                    <p>TechBuild Campus Store<br>
+                                    Parul University<br>
+                                    Post Limda, Waghodia<br>
+                                    Gujarat 391760, India</p>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <i class="fas fa-phone"></i>
+                                <div>
+                                    <strong>Phone</strong>
+                                    <p>+91 80-2345-6789<br>
+                                    Toll Free: 1800-123-4567</p>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <strong>Email</strong>
+                                    <p>support@techbuild.com<br>
+                                    sales@techbuild.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <strong>Business Hours</strong>
+                                    <p>Monday - Saturday: 9:00 AM - 9:00 PM<br>
+                                    Sunday: 10:00 AM - 6:00 PM<br>
+                                    IST (UTC+5:30)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ Section -->
+                    <div class="faq-card">
+                        <h3>Frequently Asked Questions</h3>
+                        <div class="faq-list">
+                            <div class="faq-item">
+                                <button class="faq-question" onclick="toggleFaq(this)">
+                                    <span>How can I track my order?</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </button>
+                                <div class="faq-answer">
+                                    <p>You can track your order by logging into your account and visiting the "My Orders" section. You'll also receive tracking information via email and SMS once your order is shipped.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="faq-item">
+                                <button class="faq-question" onclick="toggleFaq(this)">
+                                    <span>What is your return policy?</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </button>
+                                <div class="faq-answer">
+                                    <p>We offer a 30-day return policy for unopened items in original packaging. For technical issues, we provide warranty support as per manufacturer terms.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="faq-item">
+                                <button class="faq-question" onclick="toggleFaq(this)">
+                                    <span>Do you provide PC building services?</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </button>
+                                <div class="faq-answer">
+                                    <p>Yes! We offer professional PC building services. Our experts can assemble your chosen components and ensure everything works perfectly before delivery.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="faq-item">
+                                <button class="faq-question" onclick="toggleFaq(this)">
+                                    <span>What payment methods do you accept?</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </button>
+                                <div class="faq-answer">
+                                    <p>We accept all major credit/debit cards, UPI, net banking, wallets, and EMI options. Cash on delivery is available for select locations.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Support Hours -->
+                    <div class="support-hours">
+                        <h4>Need Immediate Help?</h4>
+                        <div class="support-options">
+                            <button class="support-btn whatsapp" onclick="openWhatsApp()">
+                                <i class="fab fa-whatsapp"></i>
+                                WhatsApp Support
+                            </button>
+                            <button class="support-btn telegram" onclick="openTelegram()">
+                                <i class="fab fa-telegram"></i>
+                                Telegram Support
+                            </button>
+                        </div>
+                        <p class="support-note">For urgent technical issues, our expert team is available 24/7 via WhatsApp and Telegram.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <h2>Visit Our Store</h2>
+            <div class="map-container">
+                <div class="map-placeholder">
+  <h3>Visit Our Store</h3>
+  <p>Parul University, Waghodia, Vadodara, Gujarat, India</p>
+  <div class="map-embed">
+    <iframe 
+      src="https://maps.google.com/maps?q=22.292306,73.362939&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+      width="100%" 
+      height="350" 
+      style="border:0;" 
+      allowfullscreen="" 
+      loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade"
+      title="TechBuild Store Location - Exact Coordinates">
+    </iframe>
+  </div>
+  <div class="map-actions">
+    <a href="https://www.google.com/maps/dir/?api=1&destination=22.292306,73.362939" 
+       target="_blank" 
+       class="directions-btn">
+      <i class="fas fa-directions"></i>
+      Get Directions
+    </a>
+    <a href="tel:+919876543210" class="call-btn">
+      <i class="fas fa-phone"></i>
+      Call Store
+    </a>
+  </div>
+</div>
+
+    </section>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content success-modal">
+            <div class="modal-header">
+                <i class="fas fa-check-circle"></i>
+                <h3>Message Sent Successfully!</h3>
+            </div>
+            <div class="modal-body">
+                <p>Thank you for contacting us. We've received your message and will respond within 2-4 hours during business hours.</p>
+                <p><strong>Reference ID:</strong> <span id="referenceId">TB-MSG-12345</span></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeModal('successModal')">
+                    Continue Shopping
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Chat Widget -->
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-header">
+            <div class="chat-info">
+                <div class="chat-avatar">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <div>
+                    <h4>TechBuild Support</h4>
+                    <span class="chat-status online">Online</span>
+                </div>
+            </div>
+            <button class="chat-close" onclick="closeChatWidget()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="chat-message bot">
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <p>Hello! I'm TechBot, your virtual assistant. How can I help you today?</p>
+                    <span class="message-time">Just now</span>
+                </div>
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" placeholder="Type your message..." id="chatInput">
+            <button onclick="sendChatMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TechBuild</h3>
+                    <p>Your trusted partner for premium computer parts and systems. Building better PCs since 2020.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="user-register.html">Register</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns & Refunds</a></li>
+                        <li><a href="#">Live Chat</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +91 80-2345-6789</li>
+                        <li><i class="fas fa-envelope"></i> support@techbuild.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Parul University, Gujarat</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TechBuild. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TechBuild Chatbot Widget -->
+    <div class="chat-widget">
+        <div class="chat-header">
+            <div class="chat-header-left">
+                <div class="chat-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="chat-header-info">
+                    <h3>TechBuild Assistant</h3>
+                    <p><span class="chat-status"></span>Online - Ready to help!</p>
+                </div>
+            </div>
+            <button class="chat-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="chat-body">
+            <!-- Messages will be added here dynamically -->
+        </div>
+        
+        <div class="chat-input">
+            <input type="text" class="chat-input-field" placeholder="Type your message...">
+            <button class="chat-send">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="../js/toast.js"></script>
+    <script src="../js/advanced-search.js"></script>
+    <script src="../js/chatbot.js"></script>
+    <script src="../js/mobile-nav.js"></script>
+    <script src="../js/auth-header.js"></script>
+    <script src="../js/contact.js"></script>
+  <script src="../js/search-bar.js"></script>
+</body>
+</html>

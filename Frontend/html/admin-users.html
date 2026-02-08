@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users - TechBuild Admin</title>
+    <link rel="stylesheet" href="../css/admin-users.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-theme="light">
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <i class="fas fa-microchip"></i>
+                    <h2>TechBuild</h2>
+                </div>
+            </div>
+            <div class="sidebar-menu">
+                <ul>
+                    <li><a href="admin-dashboard.html" class="nav-link">
+                        <div class="nav-icon"><i class="fas fa-th-large"></i></div>
+                        <span>Dashboard</span>
+                        <div class="nav-indicator"></div>
+                    </a></li>
+                    <li><a href="admin-products.html" class="nav-link">
+                        <div class="nav-icon"><i class="fas fa-box"></i></div>
+                        <span>Products</span>
+                        <div class="nav-indicator"></div>
+                    </a></li>
+                    <li><a href="admin-orders.html" class="nav-link">
+                        <div class="nav-icon"><i class="fas fa-shopping-cart"></i></div>
+                        <span>Orders</span>
+                        <div class="nav-indicator"></div>
+                    </a></li>
+                    <li><a href="admin-users.html" class="nav-link active">
+                        <div class="nav-icon"><i class="fas fa-users"></i></div>
+                        <span>Users</span>
+                        <div class="nav-indicator"></div>
+                    </a></li>
+                    <li class="sidebar-divider"></li>
+                    <li><a href="#" id="logoutBtn" class="nav-link logout-link">
+                        <div class="nav-icon"><i class="fas fa-sign-out-alt"></i></div>
+                        <span>Logout</span>
+                    </a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-left">
+                    <div class="header-title">
+                        <h1>Users</h1>
+                        <p class="header-subtitle">Manage user accounts and permissions</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <div class="theme-toggle-container">
+                        <button class="theme-toggle" id="themeToggle">
+                            <i class="fas fa-sun light-icon"></i>
+                            <i class="fas fa-moon dark-icon"></i>
+                        </button>
+                    </div>
+                    <button id="refreshUsers" class="action-btn secondary">
+                        <i class="fas fa-sync-alt"></i> 
+                        <span>Refresh</span>
+                    </button>
+                    <button id="addUserBtn" class="action-btn primary">
+                        <i class="fas fa-plus"></i> 
+                        <span>Add User</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Users Management Section -->
+            <div class="users-section">
+                <!-- Filters and Search -->
+                <div class="filters-container">
+                    <div class="search-section">
+                        <div class="search-input-group">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" id="searchInput" class="search-input" placeholder="Search users by name, email, or phone...">
+                        </div>
+                    </div>
+                    
+                    <div class="filters-section">
+                        <select id="roleFilter" class="filter-select">
+                            <option value="">All Roles</option>
+                            <option value="admin">Admin</option>
+                            <option value="user">User</option>
+                        </select>
+                        
+                        <select id="statusFilter" class="filter-select">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Users Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card total">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalUsers">0</div>
+                            <div class="stat-label">Total Users</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card admin">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="adminUsers">0</div>
+                            <div class="stat-label">Administrators</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card regular">
+                        <div class="stat-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="regularUsers">0</div>
+                            <div class="stat-label">Regular Users</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card active">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="activeUsers">0</div>
+                            <div class="stat-label">Active Users</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users Table -->
+                <div class="table-container">
+                    <div class="table-header">
+                        <div class="table-title">
+                            <h3>Users</h3>
+                            <span class="table-count" id="usersCount">0 users</span>
+                        </div>
+                        <div class="table-actions">
+                            <div class="view-toggle">
+                                <button class="view-btn active" data-view="cards">
+                                    <i class="fas fa-th-large"></i>
+                                </button>
+                                <button class="view-btn" data-view="table">
+                                    <i class="fas fa-table"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Users Container for JavaScript -->
+                    <div id="usersContainer">
+                        <!-- Content will be dynamically generated by JavaScript -->
+                    </div>
+
+                    <!-- Grid View (Default) -->
+                    <div class="grid-wrapper" id="gridView" style="display: none;">
+                        <div class="users-grid" id="usersGridContainer">
+                            <!-- User cards will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Table View (Initially Hidden) -->
+                    <div class="table-wrapper" id="tableView" style="display: none;">
+                        <table class="users-table">
+                            <thead>
+                                <tr>
+                                    <th class="sortable" data-sort="name">
+                                        Name
+                                        <i class="fas fa-sort sort-icon"></i>
+                                    </th>
+                                    <th class="sortable" data-sort="email">
+                                        Email
+                                        <i class="fas fa-sort sort-icon"></i>
+                                    </th>
+                                    <th class="sortable" data-sort="role">
+                                        Role
+                                        <i class="fas fa-sort sort-icon"></i>
+                                    </th>
+                                    <th class="sortable" data-sort="createdAt">
+                                        Joined
+                                        <i class="fas fa-sort sort-icon"></i>
+                                    </th>
+                                    <th class="sortable" data-sort="status">
+                                        Status
+                                        <i class="fas fa-sort sort-icon"></i>
+                                    </th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <!-- Users will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div class="loading-state" id="loadingState">
+                        <div class="loading-spinner">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </div>
+                        <p>Loading users...</p>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div class="empty-state" id="emptyState" style="display: none;">
+                        <div class="empty-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>No users found</h3>
+                        <p>There are no users matching your current filters.</p>
+                        <button class="action-btn secondary" id="clearFiltersEmpty">
+                            <i class="fas fa-filter-circle-xmark"></i>
+                            Clear Filters
+                        </button>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination-container" id="paginationContainer">
+                        <div class="pagination-info">
+                            Showing <span id="showingStart">1</span>-<span id="showingEnd">10</span> of <span id="totalUsersCount">0</span> users
+                        </div>
+                        <div class="pagination" id="pagination">
+                            <!-- Pagination buttons will be generated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit User Modal -->
+    <div class="modal-overlay" id="userModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fas fa-user"></i>
+                    <h2 id="modalTitle">Add User</h2>
+                </div>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="userForm">
+                    <input type="hidden" id="userId" name="userId">
+                    
+                    <div class="form-section">
+                        <h3 class="section-title">Basic Information</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="userName">Full Name *</label>
+                                <input type="text" id="userName" name="userName" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="userEmail">Email Address *</label>
+                                <input type="email" id="userEmail" name="userEmail" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="userPhone">Phone Number</label>
+                                <input type="tel" id="userPhone" name="userPhone" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="userRole">Role *</label>
+                                <select id="userRole" name="userRole" class="form-input" required>
+                                    <option value="">Select Role</option>
+                                    <option value="user">User</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title">Security</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="userPassword">Password</label>
+                                <div class="password-input-group">
+                                    <input type="password" id="userPassword" name="userPassword" class="form-input">
+                                    <button type="button" class="password-toggle" id="togglePassword">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <small class="form-help">Leave empty to keep current password</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="userStatus">Account Status</label>
+                                <select id="userStatus" name="userStatus" class="form-input">
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title">Additional Information</h3>
+                        <div class="form-group">
+                            <label for="userAddress">Address</label>
+                            <textarea id="userAddress" name="userAddress" class="form-input" rows="3" placeholder="Enter full address"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="action-btn secondary" id="cancelUserBtn">
+                            <i class="fas fa-times"></i>
+                            Cancel
+                        </button>
+                        <button type="submit" class="action-btn primary">
+                            <i class="fas fa-save"></i>
+                            Save User
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal modal-small">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fas fa-exclamation-triangle text-danger"></i>
+                    <h2>Delete User</h2>
+                </div>
+                <button class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this user? This action cannot be undone.</p>
+                <div class="user-delete-info" id="deleteUserInfo">
+                    <!-- User info will be inserted here -->
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="action-btn secondary" id="cancelDeleteBtn">
+                        Cancel
+                    </button>
+                    <button type="button" class="action-btn danger" id="confirmDeleteBtn">
+                        <i class="fas fa-trash"></i>
+                        Delete User
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/admin-users.js"></script>
+</body>
+</html>

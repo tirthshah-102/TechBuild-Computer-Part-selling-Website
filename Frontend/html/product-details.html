@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes"/>
+  <title>Product Details | TechBuild - Premium PC Components</title>
+  <link rel="stylesheet" href="../css/product-details.css" />
+  <link rel="stylesheet" href="../css/mobile-header.css" />
+  <link rel="stylesheet" href="../css/mobile-responsive.css" />
+  <link rel="stylesheet" href="../css/advanced-search.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <a href="../html/home.html" class="logo">
+        <img src="/img/techbuild2.png" alt="TechBuild Logo">
+      </a>
+      <nav class="navbar" id="navbar">
+        <a href="../html/home.html" class="nav-link">
+          <i class="fas fa-home"></i>
+          <span>Home</span>
+        </a>
+        <a href="../html/products.html" class="nav-link active">
+          <i class="fas fa-microchip"></i>
+          <span>Products</span>
+        </a>
+        <a href="../html/about.html" class="nav-link">
+          <i class="fas fa-info-circle"></i>
+          <span>About</span>
+        </a>
+        <a href="../html/contact.html" class="nav-link">
+          <i class="fas fa-envelope"></i>
+          <span>Contact</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="header-center">
+      <div class="search-container">
+        <input type="text" class="search-bar" placeholder="Search products, brands, categories..." />
+        <button class="search-btn" type="button">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <a href="../html/cart.html" class="cart-btn">
+        <i class="fas fa-shopping-cart"></i>
+        <span>Cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <a href="../html/login.html" class="auth-btn">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Breadcrumb Navigation -->
+  <nav class="breadcrumb">
+    <div class="container">
+      <ol class="breadcrumb-list">
+        <li><a href="../html/home.html"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="../html/products.html">Products</a></li>
+        <li><span id="productCategory">Computer Components</span></li>
+        <li class="current" id="productName">Loading...</li>
+      </ol>
+    </div>
+  </nav>
+
+  <!-- Main Product Section -->
+  <main class="product-main">
+    <div class="container">
+      <!-- Hero Product Section -->
+      <div class="product-hero">
+        <div class="product-gallery-container">
+          <!-- Product Image Gallery -->
+          <div class="product-gallery">
+            <div class="main-image-wrapper">
+              <div class="product-badges" id="productBadges">
+                <!-- Badges will be added by JS -->
+              </div>
+              <div class="image-container">
+                <img src="https://via.placeholder.com/800x600?text=Loading..." 
+                     class="main-product-image" 
+                     id="mainProductImage" 
+                     alt="Product Image" />
+                <button class="zoom-btn" id="zoomBtn">
+                  <i class="fas fa-search-plus"></i>
+                </button>
+              </div>
+            </div>
+            
+            <div class="thumbnail-slider">
+              <button class="slider-nav prev" id="thumbPrev">
+                <i class="fas fa-chevron-left"></i>
+              </button>
+              <div class="thumbnail-container" id="thumbnailGallery">
+                <!-- Thumbnails will be added by JS -->
+              </div>
+              <button class="slider-nav next" id="thumbNext">
+                <i class="fas fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Information Panel -->
+        <div class="product-info-panel">
+          <div class="product-header">
+            <div class="brand-category-tags">
+              <span class="brand-tag" id="productBrand">Loading...</span>
+              <span class="category-tag" id="productCategoryTag">Loading...</span>
+            </div>
+            <h1 class="product-title" id="productTitle">Loading Product...</h1>
+            
+            <div class="rating-section">
+              <div class="rating-stars" id="productStars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="far fa-star"></i>
+              </div>
+              <span class="rating-score" id="ratingText">4.0</span>
+              <span class="rating-count">(128 reviews)</span>
+              <a href="#reviews" class="view-reviews-btn">
+                <i class="fas fa-external-link-alt"></i>
+                View Reviews
+              </a>
+            </div>
+          </div>
+
+          <div class="pricing-card">
+            <div class="price-main">
+              <span class="current-price" id="currentPrice">₹0</span>
+              <div class="price-secondary">
+                <span class="original-price" id="originalPrice" style="display: none;">₹0</span>
+                <span class="discount-tag" id="discountBadge" style="display: none;">0% OFF</span>
+              </div>
+            </div>
+            <div class="price-benefits">
+              <div class="benefit-item">
+                <i class="fas fa-shield-check"></i>
+                <span>Inclusive of all taxes</span>
+              </div>
+              <div class="benefit-item">
+                <i class="fas fa-credit-card"></i>
+                <span>EMI starts at ₹<span id="emiAmount">0</span>/month</span>
+              </div>
+              <div class="benefit-item">
+                <i class="fas fa-truck-fast"></i>
+                <span>Free delivery by <strong id="deliveryDate">Tomorrow</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="availability-section">
+            <div class="stock-indicator" id="stockStatus">
+              <i class="fas fa-check-circle"></i>
+              <span class="stock-text">In Stock</span>
+              <span class="stock-count" id="stockCount">(15+ available)</span>
+            </div>
+          </div>
+
+          <div class="product-options">
+            <div class="option-group" id="variantOptions">
+              <!-- Variants will be added by JS -->
+            </div>
+            
+            <div class="quantity-section">
+              <label class="quantity-label">Quantity:</label>
+              <div class="quantity-controls">
+                <button class="qty-btn decrease" id="decreaseQty">
+                  <i class="fas fa-minus"></i>
+                </button>
+                <input type="number" class="qty-input" id="quantity" value="1" min="1" max="10">
+                <button class="qty-btn increase" id="increaseQty">
+                  <i class="fas fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <button class="btn-primary add-to-cart" id="addToCartBtn">
+              <i class="fas fa-shopping-cart"></i>
+              <span>Add to Cart</span>
+            </button>
+            <button class="btn-primary stock-alert-btn" id="stockAlertBtn" style="display: none;">
+              <i class="fas fa-bell"></i>
+              <span>Notify When Available</span>
+            </button>
+            <button class="btn-secondary buy-now" id="buyNowBtn">
+              <i class="fas fa-bolt"></i>
+              <span>Buy Now</span>
+            </button>
+            <div class="secondary-actions">
+              <button class="action-btn wishlist" id="wishlistBtn" title="Add to Wishlist">
+                <i class="far fa-heart"></i>
+              </button>
+              <button class="action-btn share" id="shareBtn" title="Share">
+                <i class="fas fa-share-alt"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="key-features">
+            <h3 class="features-title">
+              <i class="fas fa-star"></i>
+              Key Features
+            </h3>
+            <ul class="features-list" id="highlightsList">
+              <!-- Features will be added by JS -->
+            </ul>
+          </div>
+
+          <div class="trust-indicators">
+            <div class="trust-item">
+              <div class="trust-icon">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <div class="trust-content">
+                <h4>Warranty Protection</h4>
+                <p id="warrantyInfo">1 Year Manufacturer Warranty</p>
+              </div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-icon">
+                <i class="fas fa-undo"></i>
+              </div>
+              <div class="trust-content">
+                <h4>Easy Returns</h4>
+                <p>30-day hassle-free returns</p>
+              </div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-icon">
+                <i class="fas fa-headset"></i>
+              </div>
+              <div class="trust-content">
+                <h4>24/7 Support</h4>
+                <p>Expert technical assistance</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Information Tabs -->
+      <div class="product-tabs-section">
+        <div class="tabs-container">
+          <div class="tab-navigation">
+            <button class="tab-btn active" data-tab="overview">
+              <i class="fas fa-info-circle"></i>
+              <span>Overview</span>
+            </button>
+            <button class="tab-btn" data-tab="specifications">
+              <i class="fas fa-list-ul"></i>
+              <span>Specifications</span>
+            </button>
+            <button class="tab-btn" data-tab="reviews">
+              <i class="fas fa-star"></i>
+              <span>Reviews</span>
+              <span class="tab-count">128</span>
+            </button>
+            <button class="tab-btn" data-tab="qa">
+              <i class="fas fa-question-circle"></i>
+              <span>Q&A</span>
+              <span class="tab-count">15</span>
+            </button>
+            <button class="tab-btn" data-tab="support">
+              <i class="fas fa-headset"></i>
+              <span>Support</span>
+            </button>
+          </div>
+
+          <div class="tab-content-wrapper">
+            <div class="tab-pane active" id="overview">
+              <div class="overview-content">
+                <div class="description-section">
+                  <h3>Product Description</h3>
+                  <div class="description-text" id="productDescription">
+                    <p>Loading product description...</p>
+                  </div>
+                </div>
+                
+                <div class="highlights-grid">
+                  <div class="highlight-card">
+                    <div class="highlight-icon">
+                      <i class="fas fa-performance"></i>
+                    </div>
+                    <h4>High Performance</h4>
+                    <p>Built for demanding applications and professional workflows</p>
+                  </div>
+                  <div class="highlight-card">
+                    <div class="highlight-icon">
+                      <i class="fas fa-energy"></i>
+                    </div>
+                    <h4>Energy Efficient</h4>
+                    <p>Advanced power management for optimal efficiency</p>
+                  </div>
+                  <div class="highlight-card">
+                    <div class="highlight-icon">
+                      <i class="fas fa-snowflake"></i>
+                    </div>
+                    <h4>Advanced Cooling</h4>
+                    <p>Superior thermal design for consistent performance</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane" id="specifications">
+              <div class="specs-content">
+                <h3>Technical Specifications</h3>
+                <div class="specs-grid" id="specificationsTable">
+                  <!-- Specifications will be loaded by JS -->
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane" id="reviews">
+              <div class="reviews-section">
+                <div class="reviews-header">
+                  <div class="reviews-summary">
+                    <div class="rating-overview">
+                      <div class="rating-large">4.2</div>
+                      <div class="rating-details">
+                        <div class="stars-large">
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                          <i class="far fa-star"></i>
+                        </div>
+                        <p>Based on 128 reviews</p>
+                      </div>
+                    </div>
+                    <button class="btn-write-review">
+                      <i class="fas fa-edit"></i>
+                      Write a Review
+                    </button>
+                  </div>
+                </div>
+                <div class="reviews-list" id="reviewsList">
+                  <!-- Reviews will be loaded by JS -->
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane" id="qa">
+              <div class="qa-section">
+                <div class="qa-header">
+                  <h3>Questions & Answers</h3>
+                  <button class="btn-ask-question">
+                    <i class="fas fa-question"></i>
+                    Ask a Question
+                  </button>
+                </div>
+                <div class="qa-content" id="qaSection">
+                  <!-- Q&A will be loaded by JS -->
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane" id="support">
+              <div class="support-section">
+                <h3>Support & Resources</h3>
+                <div class="support-grid">
+                  <div class="support-card">
+                    <i class="fas fa-download"></i>
+                    <h4>Downloads</h4>
+                    <p>Drivers, manuals, and software</p>
+                    <button class="support-btn">View Downloads</button>
+                  </div>
+                  <div class="support-card">
+                    <i class="fas fa-tools"></i>
+                    <h4>Installation Guide</h4>
+                    <p>Step-by-step installation instructions</p>
+                    <button class="support-btn">View Guide</button>
+                  </div>
+                  <div class="support-card">
+                    <i class="fas fa-headset"></i>
+                    <h4>Contact Support</h4>
+                    <p>Get help from our experts</p>
+                    <button class="support-btn">Contact Us</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+        <div class="related-products-slider">
+          <button class="slider-nav prev" id="relatedPrev">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <div class="related-grid" id="relatedProducts">
+            <!-- Related products will be loaded by JS -->
+          </div>
+          <button class="slider-nav next" id="relatedNext">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>
+            <img src="/img/techbuild2.png" alt="TechBuild" class="footer-logo">
+            TechBuild
+          </h3>
+          <p>Your trusted partner for premium computer components and cutting-edge technology solutions.</p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h4>Products</h4>
+          <ul class="footer-links">
+            <li><a href="#">Processors (CPUs)</a></li>
+            <li><a href="#">Graphics Cards</a></li>
+            <li><a href="#">Memory (RAM)</a></li>
+            <li><a href="#">Storage</a></li>
+            <li><a href="#">Motherboards</a></li>
+            <li><a href="#">Power Supplies</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Support</h4>
+          <ul class="footer-links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Order Tracking</a></li>
+            <li><a href="#">Returns & Exchanges</a></li>
+            <li><a href="#">Warranty</a></li>
+            <li><a href="#">Technical Support</a></li>
+            <li><a href="#">Installation Guide</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Contact Info</h4>
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <span>1-800-TECHBUILD</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>support@techbuild.com</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>123 Tech Street, Silicon Valley, CA 94000</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <span>Mon-Fri: 9AM-6PM PST</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2024 TechBuild. All rights reserved. | Privacy Policy | Terms of Service</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Image Modal -->
+  <div class="image-modal" id="imageModal">
+    <div class="modal-content">
+      <span class="modal-close" id="modalClose">&times;</span>
+      <img src="" alt="Product Image" class="modal-image" id="modalImage">
+      <div class="modal-navigation">
+        <button class="modal-nav-btn" id="prevImage">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="modal-nav-btn" id="nextImage">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/mobile-nav.js"></script>
+  <script src="../js/toast.js"></script>
+  <script src="../js/recently-viewed.js"></script>
+  <script src="../js/product-details.js"></script>
+  <script src="../js/product-reviews-wishlist.js"></script>
+  <script src="../js/auth-header.js"></script>
+  <script src="../js/search-bar.js"></script>
+</body>
+</html>
